@@ -1,0 +1,3633 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Röntgen Birimi • Aylık Cetvel Yönetimi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --line: #d9e2f0;
+      --primary: #2648d8;
+      --primary-soft: #eaf0ff;
+      --success: #16794c;
+      --success-soft: #e9f8f0;
+      --warning: #9a6700;
+      --warning-soft: #fff3cd;
+      --danger: #b42318;
+      --danger-soft: #fee4e2;
+      --holiday: #8b1e3f;
+      --holiday-soft: #fde7ef;
+      --half: #9a5b00;
+      --half-soft: #fff0d7;
+      --weekend: #64748b;
+      --weekend-soft: #f1f5f9;
+      --night: #4338ca;
+      --night-soft: #ecebff;
+      --neutral-soft: #f8fafc;
+      --shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, select, input { font: inherit; }
+
+    .app {
+      max-width: 1760px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero,
+    .card,
+    .tab-panel,
+    .metric,
+    .toolbar,
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      padding: 26px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -130px;
+      top: -160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(38, 72, 216, 0.20), rgba(38, 72, 216, 0));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .hero p,
+    .muted {
+      color: var(--muted);
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fbfcff;
+    }
+
+    .rule strong { display: block; margin-bottom: 3px; }
+
+    .rule-no {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 950;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-left,
+    .toolbar-actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .title-stack {
+      display: grid;
+      gap: 4px;
+      margin-right: 10px;
+    }
+
+    .title-stack strong { font-size: 18px; }
+    .title-stack span { font-size: 13px; color: var(--muted); }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    input, select {
+      min-height: 46px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 88px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+      font: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(38, 72, 216, .12);
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 950;
+      transition: transform .16s ease, opacity .16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-success { background: var(--success-soft); color: var(--success); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      padding: 17px;
+      display: grid;
+      gap: 8px;
+      min-height: 124px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .metric-value {
+      font-size: 31px;
+      font-weight: 1000;
+      letter-spacing: -0.045em;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 950;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+    }
+
+    .panel-grid.equal {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .note-card {
+      box-shadow: none;
+      padding: 17px;
+      display: grid;
+      gap: 12px;
+      background: #fbfcff;
+    }
+
+    .note-card h2,
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .form-grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .check-row input {
+      min-height: auto;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .hint {
+      border-radius: 16px;
+      padding: 13px 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 850;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1240px;
+      background: #fff;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      vertical-align: top;
+      padding: 11px 10px;
+      font-size: 13px;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #eef3ff;
+      color: #1f3cae;
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      font-weight: 1000;
+    }
+
+    .date-cell { min-width: 100px; font-weight: 950; }
+    .day-cell { min-width: 92px; font-weight: 950; }
+    .status-cell { min-width: 182px; }
+    .unit-cell { min-width: 290px; }
+    .leave-cell { min-width: 250px; }
+    .alert-cell { min-width: 220px; }
+
+    .row-weekend td { background: var(--weekend-soft); }
+    .row-holiday td { background: var(--holiday-soft); }
+    .row-halfholiday td { background: var(--half-soft); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-weight: 950;
+      font-size: 12px;
+      line-height: 1;
+      margin: 0 6px 6px 0;
+    }
+
+    .badge-work { background: var(--success-soft); color: var(--success); }
+    .badge-weekend { background: #e2e8f0; color: var(--weekend); }
+    .badge-holiday { background: #fbd4e3; color: var(--holiday); }
+    .badge-half { background: #ffe2ad; color: var(--half); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-night { background: var(--night-soft); color: var(--night); }
+    .badge-neutral { background: var(--neutral-soft); color: var(--muted); border: 1px solid var(--line); }
+
+    .drop-zone {
+      min-height: 92px;
+      border: 1px dashed #c6d2eb;
+      border-radius: 16px;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+      background: rgba(255,255,255,.66);
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .drop-zone.critical {
+      border-color: #f0a4a0;
+      background: rgba(254, 228, 226, .70);
+    }
+
+    .drop-zone.warning {
+      border-color: #f0d18a;
+      background: rgba(255, 243, 205, .70);
+    }
+
+    .zone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .chip-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .person-chip,
+    .leave-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 9px;
+      font-weight: 950;
+      line-height: 1.25;
+    }
+
+    .person-chip {
+      cursor: grab;
+      user-select: none;
+      gap: 10px;
+    }
+
+    .person-chip.dragging {
+      opacity: .45;
+      cursor: grabbing;
+    }
+
+    .person-chip.chip-drop-target {
+      outline: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .person-main {
+      display: grid;
+      gap: 5px;
+    }
+
+    .person-name {
+      font-weight: 1000;
+    }
+
+    .shift-label {
+      display: inline-flex;
+      width: fit-content;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef3ff;
+      color: #1f3cae;
+      font-size: 11px;
+      font-weight: 1000;
+    }
+
+    .leave-chip small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      margin-top: 2px;
+    }
+
+    .chip-remove,
+    .link-button {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 1000;
+      font-size: 15px;
+      padding: 2px 4px;
+    }
+
+    .empty,
+    .no-action {
+      border-radius: 13px;
+      border: 1px dashed var(--line);
+      padding: 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,.55);
+      line-height: 1.45;
+    }
+
+    .no-action {
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .small-table { min-width: 940px; }
+    .small-table th, .small-table td { font-size: 13px; }
+
+    .number {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 950;
+    }
+
+    .text-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inline-input,
+    .inline-select {
+      min-height: 40px;
+      width: 100%;
+    }
+
+    .staff-table {
+      min-width: 1480px;
+    }
+
+    .calendar-table {
+      min-width: 860px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 99;
+      display: none;
+      width: min(520px, calc(100vw - 48px));
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: #101828;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(16,24,40,.35);
+      line-height: 1.55;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .toast.show {
+      display: block;
+      animation: toastIn .18s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    
+    .brand-strip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 84px;
+      margin-bottom: 18px;
+      padding: 18px 22px;
+      overflow: hidden;
+      border: 1px solid #e7dff6;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.98), rgba(250,246,255,.96)),
+        radial-gradient(circle at 10% 10%, rgba(244, 195, 255, .34), transparent 34%),
+        radial-gradient(circle at 92% 22%, rgba(176, 224, 255, .32), transparent 38%);
+      box-shadow: 0 18px 44px rgba(67, 56, 202, .08);
+    }
+
+    .brand-strip h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 1000;
+      letter-spacing: -0.045em;
+      color: #241a44;
+    }
+
+    .brand-icon {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #efe7ff, #e5f4ff);
+      border: 1px solid #e2d6fb;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+      font-size: 26px;
+      flex: 0 0 auto;
+    }
+
+    .brand-orb {
+      position: absolute;
+      inset: -90px -70px auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 203, 226, .56), rgba(255, 203, 226, 0));
+      pointer-events: none;
+    }
+
+    .calendar-board-shell {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 26px;
+      border: 1px solid #eadcf7;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,248,253,.98)),
+        radial-gradient(circle at 12% 0%, rgba(255, 218, 231, .36), transparent 28%),
+        radial-gradient(circle at 86% 8%, rgba(204, 232, 255, .38), transparent 32%);
+      box-shadow: 0 18px 42px rgba(78, 63, 135, .08);
+    }
+
+    .calendar-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-overview-top h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #33245f;
+      letter-spacing: -0.03em;
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 950;
+      border: 1px solid transparent;
+    }
+
+    .legend-bdz,
+    .legend-esy,
+    .legend-night { background: #e8f2ff; color: #2455b6; border-color: #d7e6ff; }
+    .legend-leave { background: #ffe8f3; color: #a43b73; border-color: #f6c8df; }
+    .legend-sua { background: #ece8ff; color: #4b35b5; border-color: #dfd7ff; }
+    .legend-report { background: #fee4e2; color: #b42318; border-color: #ffc7c2; }
+    .legend-overtime { background: #fff7df; color: #9a6700; border-color: #ffe8ae; }
+
+    .calendar-weekdays,
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .weekday-head {
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid #eadcf7;
+      color: #6a558f;
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .overview-card,
+    .overview-empty {
+      min-height: 194px;
+      border-radius: 22px;
+      border: 1px solid #ebdef7;
+      padding: 12px;
+      background: rgba(255,255,255,.92);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.92);
+    }
+
+    .overview-empty {
+      border-style: dashed;
+      background: rgba(255,255,255,.48);
+    }
+
+    .overview-card.tone-0 { background: linear-gradient(160deg, #fff7fb, #fff); }
+    .overview-card.tone-1 { background: linear-gradient(160deg, #f4fbff, #fff); }
+    .overview-card.tone-2 { background: linear-gradient(160deg, #f6fff8, #fff); }
+    .overview-card.tone-3 { background: linear-gradient(160deg, #fffaf1, #fff); }
+    .overview-card.tone-4 { background: linear-gradient(160deg, #f8f5ff, #fff); }
+
+    .overview-card.is-holiday {
+      background: linear-gradient(160deg, #fff0f4, #fff7fa);
+      border-color: #ffd3df;
+    }
+
+    .overview-date {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #eadcf7;
+    }
+
+    .overview-date strong {
+      font-size: 16px;
+      color: #2f2154;
+      letter-spacing: -0.03em;
+    }
+
+    .overview-date span {
+      color: #7d699f;
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .overview-block {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 9px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #cfe1ff;
+    }
+
+    .overview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 1000;
+      border: 1px solid #d7e6ff;
+      background: #e8f2ff;
+      color: #2455b6;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .overview-label.bdz,
+    .overview-label.esy,
+    .overview-label.night {
+      background: #e8f2ff;
+      color: #2455b6;
+      border-color: #d7e6ff;
+    }
+
+    .overview-persons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 22px;
+    }
+
+    .overview-person {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid #ece5f7;
+      background: rgba(255,255,255,.9);
+      color: #352958;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .overview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .overview-meta .badge {
+      font-size: 10px;
+      padding: 5px 7px;
+    }
+
+    .overtime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 5px 8px;
+      background: #fff7df;
+      color: #9a6700;
+      border: 1px solid #ffe8ae;
+      font-size: 11px;
+      font-weight: 1000;
+    }
+
+
+    .badge-leave {
+      background: #ffe8f3;
+      color: #a43b73;
+      border: 1px solid #f6c8df;
+    }
+
+    tr.week-break td {
+      border-top: 4px solid #2455b6;
+    }
+
+    tr.week-break td:first-child {
+      box-shadow: inset 0 2px 0 rgba(36, 85, 182, .14);
+    }
+
+    .compact-hours-table th,
+    .compact-hours-table td {
+      padding: 7px 7px;
+      font-size: 12px;
+    }
+
+    .compact-hours-table th {
+      font-size: 11px;
+    }
+
+    .balance-table input {
+      min-height: 38px;
+      width: 96px;
+      text-align: right;
+      padding: 0 10px;
+    }
+
+    .balance-positive {
+      color: #16794c;
+      font-weight: 1000;
+    }
+
+    .balance-negative {
+      color: #b42318;
+      font-weight: 1000;
+    }
+
+    .overtime-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .overtime-grid input,
+    .overtime-grid select {
+      min-width: 0;
+    }
+
+    .stack-note {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tight-table .btn {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .shift-note {
+      display: block;
+      margin-top: 5px;
+      color: #7a628d;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1450px) {
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1250px) {
+      .hero { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel-grid, .panel-grid.equal { grid-template-columns: 1fr; }
+      .form-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overtime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calendar-weekdays, .overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 780px) {
+      .app { padding: 14px; }
+      .metrics { grid-template-columns: 1fr; }
+      .toolbar, .toolbar-left, .toolbar-actions, .button-row { align-items: stretch; }
+      .toolbar-left, .toolbar-actions, .button-row { flex-direction: column; }
+      .btn, input, select, textarea { width: 100%; }
+      .form-grid, .form-grid.three, .form-grid.four, .overtime-grid { grid-template-columns: 1fr; }
+      .brand-strip { min-height: 74px; padding: 16px; }
+      .brand-strip h1 { font-size: 20px; }
+      .brand-icon { width: 46px; height: 46px; font-size: 22px; }
+      .calendar-weekdays, .overview-grid { grid-template-columns: 1fr; }
+      .weekday-head { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="brand-strip">
+      <div class="brand-orb"></div>
+      <div class="brand-icon">🩻</div>
+      <h1>Röntgen birimi • aylık cetvel yönetimi</h1>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <div class="title-stack">
+          <strong>📅 Seçili ay</strong>
+          <span id="monthCaption">—</span>
+        </div>
+        <label>Ay / yıl
+          <input type="month" id="monthPicker" />
+        </label>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-soft" id="rebalanceMonthBtn">Tüm kritik açıkları dengele</button>
+        <button class="btn btn-outline" id="resetMonthBtn">Ayı varsayılana döndür</button>
+      </div>
+    </section>
+
+    <section class="metrics" id="metrics"></section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="schedulePanel">🗓️ Aylık Cetvel</button>
+      <button class="tab-btn" data-tab="calendarOverviewPanel">🌸 Takvim</button>
+      <button class="tab-btn" data-tab="leaveEntryPanel">🖱️ İzin Girişi</button>
+      <button class="tab-btn" data-tab="leaveSummaryPanel">🏖️ İzin Özeti</button>
+      <button class="tab-btn" data-tab="hoursPanel">⏱️ Çalışma & Saat Özeti</button>
+      <button class="tab-btn" data-tab="overtimeBalancePanel">➕ Fazla Çalışma</button>
+      <button class="tab-btn" data-tab="yearPanel">📆 Yıllık Özet</button>
+      <button class="tab-btn" data-tab="staffPanel">👥 Personel Yönetimi</button>
+      <button class="tab-btn" data-tab="calendarPanel">🎌 Takvim / Tatil Ayarı</button>
+      <button class="tab-btn" data-tab="excelExportPanel">📤 Excel Olarak Çıkart</button>
+    </nav>
+
+    <section class="tab-panel active" id="schedulePanel">
+      <div class="hint">
+        🔁 Personel kartını aynı gün içinde başka bir birime taşıyabilir veya aynı birim içinde başka bir kartın üzerine bırakıp sırasını değiştirebilirsin.
+        Sıralama değişince vardiya saati otomatik yeniden yazılır: Beylikdüzü <strong>08:00–16:00 / 09:00–17:00</strong>, Esenyurt gündüz <strong>08:00–16:00 / 08:30–16:30</strong>.
+        Görünen saat aralığı ne olursa olsun normal günlük hesap <strong>7 saat</strong>tir; ek süreler <strong>Fazla Çalışma</strong> sekmesinden ayrıca işlenir.
+      </div>
+      <div style="height:14px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="date-cell">Tarih</th>
+              <th class="day-cell">Gün</th>
+              <th class="status-cell">Takvim durumu</th>
+              <th class="unit-cell">Beylikdüzü Gündüz</th>
+              <th class="unit-cell">Esenyurt Gündüz</th>
+              <th class="unit-cell">Esenyurt Gece</th>
+              <th class="leave-cell">İzinli / Raporlu</th>
+              <th class="alert-cell">Durum</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="calendarOverviewPanel">
+      <div class="calendar-overview-top">
+        <h2>🌸 Takvim</h2>
+        <div class="calendar-legend">
+          <span class="legend-pill legend-bdz">Beylikdüzü</span>
+          <span class="legend-pill legend-esy">Esenyurt Gündüz</span>
+          <span class="legend-pill legend-night">Esenyurt Gece</span>
+          <span class="legend-pill legend-leave">Yıllık İzin</span>
+          <span class="legend-pill legend-sua">Şua</span>
+          <span class="legend-pill legend-report">Rapor</span>
+          <span class="legend-pill legend-overtime">Mesai</span>
+        </div>
+      </div>
+      <div class="calendar-board-shell">
+        <div class="calendar-weekdays">
+          <div class="weekday-head">Pazartesi</div>
+          <div class="weekday-head">Salı</div>
+          <div class="weekday-head">Çarşamba</div>
+          <div class="weekday-head">Perşembe</div>
+          <div class="weekday-head">Cuma</div>
+        </div>
+        <div class="overview-grid" id="calendarOverviewBoard"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="leaveEntryPanel">
+      <div class="panel-grid">
+        <div class="note-card">
+          <h2>🖱️ Tarih aralığıyla izin işle</h2>
+          <div class="form-grid">
+            <label>Personel
+              <select id="leaveStaff"></select>
+            </label>
+            <label>İzin türü
+              <select id="leaveType">
+                <option value="report">Rapor</option>
+                <option value="annual">Yıllık İzin</option>
+                <option value="sua">Şua İzni</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Başlangıç tarihi
+              <input type="date" id="leaveStart" />
+            </label>
+            <label>Bitiş tarihi
+              <input type="date" id="leaveEnd" />
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="applyLeaveRangeBtn">Tarih aralığını işle</button>
+          </div>
+          <label class="check-row"><input type="checkbox" id="autoBalanceOnLeave" checked /> İzin sonrası kritik açıkları otomatik dengele</label>
+          <div class="hint">
+            📌 Tarih aralığı içindeki hafta sonu ve resmî tatiller izin kaydında korunur. <strong>Yıllık izin</strong> ve <strong>şua izni</strong> bakiyesi bu günler dahil düşer; çalışma saati hesabı yalnızca fiilî çalışma günlerinden etkilenir.
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h2>📋 Aktif izin aralıkları</h2>
+          <p class="muted">Görüntülenen ayla ilişkili izin aralıkları burada görünür. İzin girişi seçili ayla sınırlı değildir; ileri aylara da tarih aralığı girebilirsin.</p>
+          <div class="table-wrap">
+            <table class="small-table">
+              <thead>
+                <tr>
+                  <th>Personel</th>
+                  <th>Tür</th>
+                  <th>Aralık</th>
+                  <th>İşlenen gün</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="leaveEventsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="leaveSummaryPanel">
+      <div class="summary-grid">
+        <div>
+          <h2 class="section-title">🏖️ Personel bazlı izin özeti</h2>
+          <p class="muted">Seçili yılın tamamında rapor, yıllık izin ve şua kullanımı; gün toplamı ve tarih aralıklarıyla birlikte listelenir.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="small-table">
+            <thead>
+              <tr>
+                <th>Personel</th>
+                <th class="number">Rapor</th>
+                <th class="number">Yıllık İzin</th>
+                <th class="number">Şua İzni</th>
+                <th class="number">Toplam İzin</th>
+                <th>İzin aralıkları</th>
+              </tr>
+            </thead>
+            <tbody id="leaveSummaryBody"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2 class="section-title">🏦 Yıllık izin ve şua izni bakiyesi</h2>
+          <p class="muted">Seçili yılın tüm izin kullanımı burada görülür. Toplam hak, kullanılan miktar ve kalan bakiye kişi bazında izlenir.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="small-table balance-table">
+            <thead>
+              <tr>
+                <th>Personel</th>
+                <th class="number">Yıllık izin hakkı</th>
+                <th class="number">Yıllık kullanılan</th>
+                <th class="number">Yıllık kalan</th>
+                <th class="number">Şua izni hakkı</th>
+                <th class="number">Şua kullanılan</th>
+                <th class="number">Şua kalan</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="leaveBalanceBody"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2 class="section-title">🧾 İzin aralığı kayıtları</h2>
+          <p class="muted">Seçili yıl içinde girilen izinler gün gün bölünmeden, başlangıç ve bitiş tarihleriyle tek satırda görünür.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="small-table">
+            <thead>
+              <tr>
+                <th>Aralık</th>
+                <th>Personel</th>
+                <th>İzin türü</th>
+                <th class="number">İşlenen gün</th>
+                <th class="number">Saat</th>
+              </tr>
+            </thead>
+            <tbody id="leaveDetailBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="hoursPanel">
+      <div class="summary-grid">
+        <div>
+          <h2 class="section-title">⏱️ Aylık çalışma ve izin saati özeti</h2>
+          <p class="muted">
+            Her personel için ayın <strong>çalışma günü sayısı</strong>, brüt çalışma saati, izin türlerine göre düşülen saatler ve net çalışma saati aynı tabloda gösterilir.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="small-table compact-hours-table">
+            <thead>
+              <tr>
+                <th>Personel</th>
+                <th class="number">Çalışma günü</th>
+                <th class="number">Normal plan saati</th>
+                <th class="number">Rapor saati</th>
+                <th class="number">Yıllık izin saati</th>
+                <th class="number">Şua izin saati</th>
+                <th class="number">Toplam izin saati</th>
+                <th class="number">Net normal saat</th>
+                <th class="number">Mesai saati</th>
+                <th class="number">Toplam saat</th>
+                <th class="number">Toplam izin günü</th>
+              </tr>
+            </thead>
+            <tbody id="hoursSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="overtimeBalancePanel">
+      <div class="panel-grid">
+        <div class="note-card stack-note">
+          <h2>🕘 Fazla mesai ekle</h2>
+          <div class="overtime-grid">
+            <label>Personel
+              <select id="overtimeStaff"></select>
+            </label>
+            <label>Tarih
+              <input type="date" id="overtimeDate" />
+            </label>
+            <label>Başlangıç
+              <input type="time" id="overtimeStart" value="08:00" />
+            </label>
+            <label>Bitiş
+              <input type="time" id="overtimeEnd" value="22:00" />
+            </label>
+            <label>Yemek / ara mola
+              <input type="number" id="overtimeBreak" min="0" step="0.5" value="1" />
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="applyOvertimeBtn">Mesai kaydını ekle</button>
+          </div>
+          <div class="hint">
+            Normal günlük çalışma hesabı <strong>7 saat</strong>tir. Örneğin <strong>08:00–22:00</strong> ve <strong>1 saat mola</strong> girilirse sistem toplam çalışmayı 13 saat, fazla mesaiyi <strong>+6 saat</strong> olarak işler. Seçili yıl içindeki farklı aylara da kayıt girilebilir.
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h2>📋 Seçili ay fazla mesai kayıtları</h2>
+          <div class="table-wrap">
+            <table class="small-table tight-table">
+              <thead>
+                <tr>
+                  <th>Personel</th>
+                  <th>Tarih</th>
+                  <th>Saat aralığı</th>
+                  <th class="number">Mola</th>
+                  <th class="number">Toplam saat</th>
+                  <th class="number">Mesai saati</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="overtimeEventsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="tab-panel" id="yearPanel">
+      <div class="summary-grid">
+        <div>
+          <h2 class="section-title">📆 Yıllık izin, çalışma günü ve saat özeti</h2>
+          <p class="muted year-summary-note">
+            Seçili yıl için <strong>1 Ocak – 31 Aralık</strong> aralığı hesaplanır. Kişinin aktif olduğu dönem,
+            görevlendirme tarihleri, ayrılış tarihi ve yıl içindeki tüm izin kayıtları birlikte değerlendirilir.
+          </p>
+          <div class="hint" id="yearSummaryCaption">Yıllık özet hazırlanıyor.</div>
+        </div>
+        <div class="table-wrap">
+          <table class="small-table">
+            <thead>
+              <tr>
+                <th>Personel</th>
+                <th>Aktif dönem</th>
+                <th class="number">Planlanan çalışma günü</th>
+                <th class="number">Planlanan çalışma saati</th>
+                <th class="number">Toplam izin günü</th>
+                <th class="number">Toplam izin saati</th>
+                <th class="number">Net çalışma günü</th>
+                <th class="number">Net normal saat</th>
+                <th class="number">Mesai saati</th>
+                <th class="number">Toplam saat</th>
+              </tr>
+            </thead>
+            <tbody id="yearSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="staffPanel">
+      <div class="panel-grid equal">
+        <div class="note-card">
+          <h2>➕ Yeni personel / görevlendirme ekle</h2>
+          <div class="form-grid">
+            <label>Ad soyad
+              <input type="text" id="newStaffName" placeholder="Örn. Ayşe Yılmaz" />
+            </label>
+            <label>Varsayılan birim
+              <select id="newStaffDefaultUnit"></select>
+            </label>
+          </div>
+          <div class="form-grid three">
+            <label>Kayıt türü
+              <select id="newStaffType">
+                <option value="permanent">Sürekli personel</option>
+                <option value="temporary">Görevlendirme</option>
+              </select>
+            </label>
+            <label>Başlangıç tarihi
+              <input type="date" id="newStaffStart" />
+            </label>
+            <label>Görevlendirme bitiş tarihi
+              <input type="date" id="newStaffEnd" />
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Otomatik dengeleme önceliği
+              <input type="number" id="newStaffPriority" min="1" max="999" value="50" />
+            </label>
+            <label>&nbsp;
+              <button class="btn btn-primary" id="addStaffBtn">Personel ekle</button>
+            </label>
+          </div>
+          <div class="hint">
+            📌 <strong>Görevlendirme</strong> seçilirse kişi yalnızca girilen tarih aralığında vardiyada görünür. Sürekli personelde bitiş tarihi boş bırakılır.
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h2>⚙️ Kişi özellikleri</h2>
+          <p class="muted">
+            İsim, varsayılan birim, otomatik aktarım önceliği, kayıt türü ve aktif tarih aralığı buradan değiştirilebilir. Bir kişi ayrıldığında <strong>son çalışma günü</strong> girilir; geçmiş vardiyalar korunur.
+          </p>
+          <div class="hint">
+            📌 Cetvelde kişi kartlarının altında “esnek / sabit” gibi açıklamalar artık gösterilmez.
+          </div>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <div class="table-wrap">
+        <table class="staff-table">
+          <thead>
+            <tr>
+              <th>Personel</th>
+              <th>Varsayılan birim</th>
+              <th class="number">Dengeleme önceliği</th>
+              <th>Tür</th>
+              <th>Başlangıç</th>
+              <th>Son çalışma günü</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="staffManagementBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="calendarPanel">
+      <div class="panel-grid">
+        <div class="note-card">
+          <h2>🎌 Tatil / çalışma günü aralığı düzenle</h2>
+          <div class="form-grid three">
+            <label>Başlangıç tarihi
+              <input type="date" id="calendarStart" />
+            </label>
+            <label>Bitiş tarihi
+              <input type="date" id="calendarEnd" />
+            </label>
+            <label>Düzenleme türü
+              <select id="calendarType">
+                <option value="full">Tam gün tatil</option>
+                <option value="half">Yarım gün tatil</option>
+                <option value="work">Çalışma günü</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Açıklama / etiket
+              <input type="text" id="calendarLabel" placeholder="Örn. 9 günlük bayram tatili" />
+            </label>
+            <label>&nbsp;
+              <button class="btn btn-primary" id="applyCalendarRangeBtn">Takvime uygula</button>
+            </label>
+          </div>
+          <div class="hint">
+            📌 Örneğin 9 günlük bayram uygulaması olduğunda, ilgili aralığı <strong>Tam gün tatil</strong> olarak işaretleyebilirsin. Saat ve izin hesapları buna göre otomatik güncellenir.
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h2>📋 Seçili ay takvim düzenlemeleri</h2>
+          <p class="muted">Bu bölümde elle eklediğin tatil / çalışma günü değişikliklerini görür ve gerektiğinde kaldırırsın.</p>
+          <div class="table-wrap">
+            <table class="calendar-table">
+              <thead>
+                <tr>
+                  <th>Tür</th>
+                  <th>Etiket</th>
+                  <th>Tarih aralığı</th>
+                  <th class="number">Gün</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="calendarEventsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="excelExportPanel">
+      <div class="panel-grid equal">
+        <div class="note-card">
+          <h2>📤 Resmî Excel çalışma formu oluştur</h2>
+          <p class="muted">
+            Seçili ayın tarihleri, gün adları ve aylık cetveldeki çalışma yerleşimi,
+            yüklediğin resmî Excel örneğinin düzeni korunarak aktarılır.
+          </p>
+          <div class="hint" id="excelExportSummary">Excel çıktısı hazırlanıyor.</div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="exportExcelBtn">Excel dosyasını oluştur ve indir</button>
+        </div>
+
+        <div class="note-card">
+          <h2>🧭 Aktarım eşleştirmesi</h2>
+          <div class="hint">
+            <strong>Beylikdüzü:</strong> 1. ve 2. kişi <strong>08:00–16:00</strong> sütununa;
+            3. kişi ve varsa devamı <strong>09:00–17:00</strong> sütununa aktarılır.
+            <br><br>
+            <strong>Esenyurt:</strong> Gündüz ekibinin 1. kişisi <strong>08:00–16:00</strong> sütununa,
+            2. kişi ve varsa devamı <strong>08:30–16:30</strong> sütununa; gece ekibi gece sütununa yazılır.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'rontgen-aylik-cetvel-v6';
+    const LEGACY_STORAGE_KEYS = ['rontgen-aylik-cetvel-v5', 'rontgen-aylik-cetvel-v4', 'rontgen-aylik-cetvel-v3'];
+    const DAILY_HOURS = 7;
+
+    const DEFAULT_ACTIVE_FROM = '2026-01-01';
+
+    const DEFAULT_STAFF = [
+      { id: 'alperen', name: 'Alperen İstif', defaultUnit: 'esyNight', priority: 70, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'mehtap', name: 'Mehtap Avcı', defaultUnit: 'bdzDay', priority: 40, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'sude', name: 'Sude Çoğun', defaultUnit: 'bdzDay', priority: 50, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'betul', name: 'Betül Yıldırım', defaultUnit: 'esyDay', priority: 20, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'ozdinc', name: 'Özdinç Dinçer', defaultUnit: 'esyDay', priority: 30, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'erenBozay', name: 'Eren Bozay', defaultUnit: 'bdzDay', priority: 10, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' },
+      { id: 'erenEnsari', name: 'Eren Ensari', defaultUnit: 'esyNight', priority: 60, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '' }
+    ];
+
+    const UNITS = {
+      bdzDay: { name: 'Beylikdüzü Gündüz', target: 3, min: 2, patients: 230 },
+      esyDay: { name: 'Esenyurt Gündüz', target: 2, min: 2, patients: 210 },
+      esyNight: { name: 'Esenyurt Gece', target: 2, min: 2, patients: 160 }
+    };
+
+    const LEAVE_TYPES = {
+      report: { label: 'Rapor', className: 'badge-danger' },
+      annual: { label: 'Yıllık İzin', className: 'badge-leave' },
+      sua: { label: 'Şua İzni', className: 'badge-night' }
+    };
+
+    const CALENDAR_TYPES = {
+      full: { label: 'Tam gün tatil', className: 'badge-holiday' },
+      half: { label: 'Yarım gün tatil', className: 'badge-half' },
+      work: { label: 'Çalışma günü', className: 'badge-work' }
+    };
+
+    const BASE_HOLIDAYS_2026 = {
+      '2026-01-01': { name: 'Yılbaşı', type: 'full' },
+      '2026-03-19': { name: 'Ramazan Bayramı Arefesi', type: 'half' },
+      '2026-03-20': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2026-03-21': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2026-03-22': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2026-04-23': { name: 'Ulusal Egemenlik ve Çocuk Bayramı', type: 'full' },
+      '2026-05-01': { name: 'Emek ve Dayanışma Günü', type: 'full' },
+      '2026-05-19': { name: 'Atatürk’ü Anma, Gençlik ve Spor Bayramı', type: 'full' },
+      '2026-05-26': { name: 'Kurban Bayramı Arefesi', type: 'half' },
+      '2026-05-27': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2026-05-28': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2026-05-29': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2026-05-30': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      '2026-07-15': { name: 'Demokrasi ve Millî Birlik Günü', type: 'full' },
+      '2026-08-30': { name: 'Zafer Bayramı', type: 'full' },
+      '2026-10-28': { name: 'Cumhuriyet Bayramı Arifesi', type: 'half' },
+      '2026-10-29': { name: 'Cumhuriyet Bayramı', type: 'full' }
+    };
+
+    const DAY_NAMES = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    const XLSX_TEMPLATE_BASE64 = 'UEsDBBQABgAIAAAAIQC+pOOLlQEAAC4GAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsVMtOwzAQvCPxD5GvqHHhgBBq2gOPIyABH2DsbWLVsS3vAu3fszalQqg0qtpLHrZ3Znaymcls2bvqAxLa4BtxXo9FBV4HY33biNeX+9GVqJCUN8oFD41YAYrZ9PRk8rKKgBVXe2xERxSvpUTdQa+wDhE878xD6hXxa2plVHqhWpAX4/Gl1METeBpRxhDTyS3M1buj6m7Jy99K3qwX1c33uUzVCBWjs1oRC5Uf3vwhGYX53GowQb/3DF1jTKAMdgDUuzomy4zpGYi4MRRyK2f07R9O22fNeX17RQKH+8lc+1BzZWkFOxvxjM36hyHv/O/Duu6RP2CyBqonlehB9eyWXDr5GdLiLYRFvRtkXzOLqXWvrP/RvYO/HEZZbudHFpL7K8ADOoinEmS5Hi6hwAwQIq0c4LFtL6BDzJ1KYJ6J5709uoDf2AM6TFKfWYJcPxzu+xpogFcrp286Hs0jm7/B3cXP4fOUQkTOtwT7C/iJhlw9igwEiSxswmHbT7Zh5HA8uGPI6WvAbOGWJe2nXwAAAP//AwBQSwMEFAAGAAgAAAAhALVVMCP0AAAATAIAAAsACAJfcmVscy8ucmVscyCiBAIooAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACskk1PwzAMhu9I/IfI99XdkBBCS3dBSLshVH6ASdwPtY2jJBvdvyccEFQagwNHf71+/Mrb3TyN6sgh9uI0rIsSFDsjtnethpf6cXUHKiZylkZxrOHEEXbV9dX2mUdKeSh2vY8qq7iooUvJ3yNG0/FEsRDPLlcaCROlHIYWPZmBWsZNWd5i+K4B1UJT7a2GsLc3oOqTz5t/15am6Q0/iDlM7NKZFchzYmfZrnzIbCH1+RpVU2g5abBinnI6InlfZGzA80SbvxP9fC1OnMhSIjQS+DLPR8cloPV/WrQ08cudecQ3CcOryPDJgosfqN4BAAD//wMAUEsDBBQABgAIAAAAIQCSB5TsBAEAAD8DAAAaAAgBeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHMgogQBKKAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACskstqxDAMRfeF/oPRvnEyfVCGcWbRUphtm36AcJQ4TGIHW33k72tSOsnAkG6yMUjC9x6Ju9t/d634JB8aZxVkSQqCrHZlY2sF78XLzSOIwGhLbJ0lBQMF2OfXV7tXapHjp2CaPoioYoMCw9xvpQzaUIchcT3ZOKmc75Bj6WvZoz5iTXKTpg/SzzUgP9MUh1KBP5S3IIqhj87/a7uqajQ9O/3RkeULFjLw0MYFRIG+JlbwWyeREeRl+82a9hzPQpP7WMrxzZYYsjUZvpw/BkPEE8epFeQ4WYS5XxNGY6ufDDZ2gjm1li5yt2ooDHoq39jHzM+zMW//wciz2Oc/AAAA//8DAFBLAwQUAAYACAAAACEAnSqCzLwCAACJBgAADwAAAHhsL3dvcmtib29rLnhtbKxUXW+bMBR9n7T/YPmdAimkCQqpQgCtUltVadpuUqTJAROsAGa2WRJN+++7hqRN12nKPl78cbk+vueeY0aX27JAX6mQjFc+ts8sjGiV8JRVKx8/zGNjgJFUpEpJwSvq4x2V+HL8/t1ow8V6yfkaAUAlfZwrVXumKZOclkSe8ZpW8CXjoiQKtmJlylpQksqcUlUWZs+y+mZJWIU7BE+cgsGzjCU05ElT0kp1IIIWREH5Mme1PKCVySlwJRHrpjYSXtYAsWQFU7sWFKMy8a5WFRdkWQDtre0ekGH5BrpkieCSZ+oMoMyuyDd8bcu07Y7yeJSxgj52bUekrm9JqW8pMCqIVFHKFE193Ict39BXAdHUQcMK+Go7Ts/C5vhZijuBUpqRplBzEOEAD4l9x7JtnQmkJoWioiKKTnmloIf77v9rv1rsac5BHTSjXxomKJhCt208gpEkHlnKO6Jy1IjCx1Nv8SCB/kJAFStaLUIq14rXi6Muk7cS/kGfSaIJm8C4q6pb/8x+PNIefmR0I1/6qLdo+8SqlG98DC9id7TetOEnlqocOjsEG2PUxT5QtsoVBG0XdEGKLGfalz4eOOdtLUdXta8ArmxnVLXq35NdRmx4bvqFXGmBMRIeg4W4Slv5zMOxhBQJqK2nNrHfG9rtHXSrrqUaj2CGRjMff7Mda3JhDR3Dis5dwxkMewbU0zOmTtiL3IsojAL3+//1NujtHX4PusqcCDUXJFnDT2VGs4BI8HpHCOo8LjZwB4F1DiU6sR0bjj20jCDoO4YbxufuhR1OIzd+KVbTz/7yLQ7M9jQlqgGnapO2e0+P8T76HMy6wF6nVyb0ZqHWdn/6d4n3wL6gJybHjycmTm9v5jcn5l5H889P8anJk5sgnJyeP5nNJp/m0cfDFeYvG2q2guuxtal5sMn4BwAAAP//AwBQSwMEFAAGAAgAAAAhABzxMIiOAgAAawYAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbIxV0W6iUBB9J+EfbnhXUJNua5TmIlfLCthcoIm+Eb2tpAIuYLPdH+gf9Kmxv8AH+Ab+1w62yVawuC/AnZk7Z2bOmdC7/u2v0BOLYi8M+kKrKQmIBfNw4QUPfcGxh41LAcWJGyzcVRiwvvDMYuFa5rleHCcI7gZxX1gmyborivF8yXw3boZrFoDnPox8N4Fj9CDG64i5i3jJWOKvxLYkXYi+6wUCmoebIAFcCXA3gfdrwwYfls6VIPdiT+4lskKmep6O1extlr0hnG+1GbojSM3T/RZZcNY1sCGD0DGZ5SnP0ezVtEfEREqe0jw18hRRrE4n+uQnfNpkbEI6QnUCTpS9YF3bbw2MhhNqOD0xkXtiAfwBroaP2c53AzQOFxvURRYdNYe0KbXLgZQ9eX+ewwDZbuQtPQhtlEMs9/neRS2xVXbst45C4MZRp98FEYuYU4faZf8oezPLNumyK0mNVhuePNfqHA4X8DwR16nGdSpxA8fA1CZWnpYz3OIZpieNJ8MJBXqIaWGgoDImIKRsA5bofosNBVcwCDiIoZCyo6i1ZCsE243X7hyEDIqMWfTEBBBzq5hJo13MpwL8OgOhmdlLoTd4kUqTWL89dJOnlp2nw/+EVJMmmkSPmwDhMTCn85zi7t+X7NHzyyXglYdA0RaBoDxdgLxgYZHhghlW4H3FImRku0W2i7JdhdirqgB+nGjTIDc2vkX4bqDxnOWoBPZikm+diqIOrSqTGZ7y3JdLZdyv/PLcv0sVrr9AnU94wC2nOCqdGBTfFHuvj4CuOrT6iutJlethjr3186yZoUJsEAaaarqqUc04WfAnE2fKzSoi5rlzHRYL+pm9Vg9HA/+GQhF+FvJfAAAA//8DAFBLAwQUAAYACAAAACEALyzzyL4AAAAkAQAAIwAAAHhsL2RyYXdpbmdzL19yZWxzL2RyYXdpbmcxLnhtbC5yZWxzhI9BagMxDEX3hd7BaF9rpotQyniyKYFsS3IAYWs8pmPZ2E5Ibl9DNw0UutT//PfQtL/FTV251JDEwKgHUCw2uSDewPl0eHkDVRuJoy0JG7hzhf38/DR98katj+oaclWdItXA2lp+R6x25UhVp8zSmyWVSK2fxWMm+0We8XUYdlh+M2B+YKqjM1CObgR1uudu/p+dliVY/kj2ElnaHwoMsbs7kIrnZkBrjOwC/eSjzuIB5wkffpu/AQAA//8DAFBLAwQUAAYACAAAACEAOTG1kdsAAADQAQAAIwAAAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQxLnhtbC5yZWxzrJHNasMwDIDvg76D0b120sMYo04vY9Dr2j2AZyuJWSIbS1vXt593KCylsMtu+kGfPqHt7mue1CcWjokstLoBheRTiDRYeD0+rx9AsTgKbkqEFs7IsOtWd9sXnJzUIR5jZlUpxBZGkfxoDPsRZ8c6ZaTa6VOZndS0DCY7/+4GNJumuTflNwO6BVPtg4WyDxtQx3Oum/9mp76PHp+S/5iR5MYKE4o71csq0pUBxYLWlxpfglZXZTC3bdr/tMklkmA5oEiV4oXVVc9c5a1+i/QjaRZ/6L4BAAD//wMAUEsDBBQABgAIAAAAIQC3Yb55mwYAAI4aAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbOxZTYvbRhi+F/ofhO6OvyTZXuINtmxn2+wmIeuk5Dhrj63JjjRGM96NCYGSnHopFNLSS6G3HkppSgMNvfTSf7KQ0KY/ou+MZGtmPc7mY1vSkjUs0uh533nmfV8986GLl+7G1DnCKScsabvVCxXXwcmIjUkybbs3h4NS03W4QMkYUZbgtrvA3L20/eEHF9GWiHCMHbBP+BZqu5EQs61ymY+gGfELbIYTeDZhaYwE3KbT8jhFx+A3puVapRKUY0QS10lQDG6vTSZkhJ2hNP39J3d76b5PoY9EcNkwoum+dI4NG4UdH1Ylgi94SFPnCNG2Cz2N2fEQ3xWuQxEX8KDtVtSfW96+WEZbuREVG2w1u4H6y+1yg/FhTfWZTg9WnXqe7wWdlX8FoGId12/0g36w8qcAaDSCkWZcdJ9+t9Xt+TlWA2WXFt+9Rq9eNfCa//oa544vfwZegTL/3hp+MAghigZegTK8b4lJoxZ6Bl6BMnywhm9UOj2vYeAVKKIkOVxDV/ygHi5Hu4JMGN2xwlu+N2jUcucFCqphVV2yiwlLxKZai9Edlg4AIIEUCZI4YjHDEzSCOg4RJQcpcXbJNILCm6GEcWiu1CqDSh3+y5+nrlRE0BZGmrXkBUz4WpPk4/BRSmai7X4MXl0N8uzp05MHT04e/HLy8OHJgx/zvpUrw24HJVPd7sV3X/z1zafOnz9/++LRl1nXp/Fcxz//4bPnv/72Mvcw4iIUz756/PzJ42dff/7H948s3jspOtDhQxJj7lzFx84NFsMALfzxQfp6FsMIEcMCReDb4rovIgN4dYGoDdfFZghvpaAyNuDl+R2D636UzgWx9Hwlig3gHmO0y1JrAK7IvrQID+fJ1N55OtdxNxA6svUdosRIcH8+A3klNpdhhA2a1ylKBJriBAtHPmOHGFtGd5sQI657ZJQyzibCuU2cLiLWkAzJgVFIhdEOiSEvCxtBSLURm71bTpdR26h7+MhEwmuBqIX8EFMjjJfRXKDY5nKIYqoHfBeJyEZyf5GOdFyfC8j0FFPm9MeYc5vNtRTGqyX9CiiMPe17dBGbyFSQQ5vPXcSYjuyxwzBC8czKmSSRjv2IH0KJIuc6Ezb4HjPfEHkPeUDJxnTfIthI99lCcBPEVadUFIh8Mk8tubyMmfk+LugEYaUyoP2GpMckOVPfTym7/+8ou12jz0HT7Y7fRs07KbG+UzunNHwT7j+o3D00T65jeFnWZ673wv1euN3/vXBvepfPX64LhQbxLtbqauUeb1y4Twil+2JB8S5Xa3cO89J4AI1qU6F2lquN3CyCy3ybYOCmKVI2TsrEJ0RE+xGawQK/qrahU567nnJnxjis+1Wz2hLjU77V7mEe77Fxtl+tVuXeNBMPjkTRXvFX7bDXEBk6aBR7sJV7taudqr3ykoC0fR0SWmcmibqFRGPZCFl4GQk1snNh0bKwaEr3y1Qts7gKBVBbZQUWTg4st9qu72XnALClQhSPZZ6yI4FldmVyzjXTm4JJ9QqAVcSyAopMtyTXjcOTo8tK7RUybZDQys0koZVhhMY4r0794OQ8c90qUmrQk6FYvg0FjUbzn8i1FJFT2kATXSlo4hy33aDuw+nYCM3a7gT2/XAZz6B2uFzwIjqF47ORSLMX/k2UZZZy0UM8ygKuRCdTg5gInDqUxG1XDn9VDTRRGqK4VWsgCO8suRbIyrtGDpJuJhlPJngk9LRrLTLS2S0ofKYV1qfK/M3B0pLNId370fjYOaDz9AaCEvMbVRnAMeFw/FPNojkmcJ65ErKi/k5NTLns6geKqoaydkRnEcpnFF3MM7gS0RUddbeKgXaXjxkCuh7Cg6mcYN961j17qpaR00SzmDMNVZGzpl1M/7lJXmNVTKIGq0y61baBF1rXWmodFKp1ljhj1n2FCUGjVnRmUJOM12VYanbealI7xwWBFolgQ9xWc4Q1Em8684Pd6aqVE8RyXakKX3360L9NsIM7IB49OAWeU8FVKuHLQ4pg0ZedI2eyAa/IXZGvEeHKmaek7d6r+B0vrPlhqdL0+yWv7lVKTb9TL3V8v17t+9VKr1u7DxOLiOKqn312GcBBFF3kH19U+9oHmHh51nZhxOIyUx9Yyoq4+gBTrVk/wMjvK65DQHTuBbVBq97qBqVWvTMoeb1us9QKg26pF4SN3qAX+s3W4L7rHCmw16mHXtBvloJqGJa8oCLpN1ulhlerdbxGp9n3OvfzZQyMPJOPPBYQXsVr+28AAAD//wMAUEsDBBQABgAIAAAAIQAsKMPxLQQAAMsZAAANAAAAeGwvc3R5bGVzLnhtbOxZW2/iOBR+X2n/Q+T3NJcSBhBhNLSNNNJstdqy0r46iQPWODZyTBtmtf99j20CYaEtpXTarcoDxM7xOd+5+Dj5GH6uS+bcEllRwWMUnPnIITwTOeXTGP05SdweciqFeY6Z4CRGS1Khz6NffxlWasnIzYwQ5YAKXsVoptR84HlVNiMlrs7EnHC4UwhZYgVDOfWquSQ4r/Siknmh73e9ElOOrIZBmR2ipMTy+2LuZqKcY0VTyqhaGl3IKbPB1ykXEqcMoNZBB2dOHXRl2FgwUztGSppJUYlCnYFSTxQFzcgu1r7X93C20QRqj9MURJ4fWsdHw0JwVTmZWHAVow5o16AH37m444m+BTlBVmo0rH44t5jBTIC80TATTEhHQbDBVzPDcUmsxAVmNJVUixW4pGxpp0OzboZlBVmzqrpmzuRstbakEEEt6GlsO7atjgdsT2hJKuea3Dl/iBLz/2Kw2Pdg2DKXgv21u69gsvtYhJ/ppXG2guBSxtbpD3WmYWI0hMpWRPIEBs7qerKcQ545bEKbGyP3iPRU4mUQRq0FnjE4GqZC5rDpN4XXTI2GjBQKoi/pdKZ/lZjDdyqUgr0xGuYUTwXHTNeHVbK9EpoF9IUYqRns66ZIKc9JTfIYdTsGizaxsnCQvMFioBwkDpAbxAfJW+dO75uN3lMhHxDk7fScyMAqnVCUGWHsRqfxr2JdIboL1YXDF2VSqq+QSjgodH9oLqEcV5e2KuxAV0lbm9XdUht+OkqvUxdrA/ehCgDgflTr1Q6ez9lS99lVBz2ZLqv5C6NTXhKrfjSEpmyHzkxI+gPM6m6ewX0ikT6EFc1aMzp4dXF/2OFU2+sgON6EZ9tBOxqbra8dPgVI507i+YTUTQQfRPzklDwd4d6gBXCwNsV6H4adqF0vypTIxDy+bKLVFMtLxPItJVy36CNq8uDovmQcX7Umn7yNf8Km2O0tb23b/k+732M79k1shw+QpzrsPiL5EcnWc++rdO53XYMQ3IceXZ/3PP1x5p3kif9dFOD5u3l30tzm6mX45d/2js09hPvngzTMA3ANLUJji85YExOOJk5jdK1f9VgLabqgTFG+h8oAnXm9TY7A+DD2DqSmF4Y/ldM0Rknim48mxtLtG4n5GMasRQhqYtaQf54xqb8BjtKctyFt1j5CM81JgRdMTdY3Y7S5/o3kdFFC/aykfqe3QhkVMdpcf9M8YGD4UHjL/1YBcQe/zkLSGP19Nf7Uv7xKQrfnj3tu55xEbj8aX7pR52J8eZn0/dC/+KdFvj+Dejd/FAAZEnQGFQOCXq6cXYG/2czFqDWw8E0MAXYbez/s+l+iwHeTcz9wO13cc3vd88hNoiC87HbGV1EStbBHR5L9vhcEDdlfB9FAAT3OKG9y1WSoPQtJguEDTnhNJrzNvzCjfwEAAP//AwBQSwMEFAAGAAgAAAAhAGWCCgVQCwAAazcAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWysW9ty4zgOfd+q/QeX93liS/K9knTFF9mqmZ5JbWZ2ax/Vtpyo2ra8stLpzFftR+yHDXgTQYB20rFf2h3oACQPQRCQyOtP37ebxresPOTF7qYZXLWbjWy3LFb57vGm+cfv8U+DZuNQpbtVuil22U3zNTs0P93+/W/XL0X59fCUZVUDLOwON82nqtqPWq3D8inbpoerYp/t4Mm6KLdpBX+Wj63DvszSlVTablphu91rbdN811QWRuV7bBTrdb7MpsXyeZvtKmWkzDZpBf0/POX7g7G2Xb7H3DYtvz7vf1oW2z2Y+JJv8upVGm02tstR8rgryvTLBsb9PeikS2Nb/sHMb/NlWRyKdXUF5lqqo3zMw9awBZZuryUP9+Xt9T59zB6y6o/9fdlY59XvxT0IYC6ardvrVo1a5TBgMUuNMlvfNO+C0X1HQiTiX3n2ctA2xf8bVfrlIdtkyypbCVONqtj/kq2rSbbZgHK/2fizKLYPy1SMrdtFf/4qJgwwjvBBTPQv6WvxXAnr6qnwgC9F8VVIEmilLQYl2xS9TJdV/i1T7f0WQg8O/5UdF/+vByZUzSDxEGLpNcDHKlunz5vqn8XLIssfnyoYS/eqD/2VUzBavU6zwxIcAVq/CrvC8LLYABHwb2ObC4+GiUy/y9+XfFU9wf8GV4Nut9MbCDOH6lUwEDYby+dDVWz/rTHakrIBT6UN+NU2QuhE0B5G7zYRaRPwa7px1Qm7/UEAvX5fLzraBOBNL8If7EVPm4Dfj/YCPEdyAb+mFz3OZwBR4wSh8FQagV9jpM+NwIBP2BhqG/B7nA6Y/RMmAgh2yjl60QBa03aGV0Gn3UPzohxWOZZcbdO0Sm+vy+KlATFLuPY+FREwGEFnhI/22tJHVdO14x5zWvBWYedOGAJXjKTvCclYS6BrYPQAy+vbbfu69Q1WzFIrTWqIcH2hNGWSGZPETDJnkgWTJFjSgtHXFMDCwBT416YZpgC7w6wldpgBGSZTmjLJTEmCsOYvZpK5lgxrzKLG2MZDt/HEA4lqiEMELO/3EyHAQISKWnK+taRX927CJFMmmTFJzCRzJlkwSYIlzqjA/94/KgGGUQFn4LMZ+Oz69q4zSqLg7j+j2c///9/n69ZaOPI/fr37PPvkMj2ulY03T5QkkEtQ+bfTgFoUHdfMjJmJlcQSO6eChcdsl/gBNusQJEI4CQFRcHV0lzIrQahB1LAOO9YSsV+bBd8jK6GG1AteSWD2ap0+4YMjQuLjsYEYq/M3rS44YkAI44jAds1hEHYkymCnLRj8wRgq7EB2IkNlpxd07DqVzjNWz4FyFGoowzWmZlhJ+vWynFFBzHTmWoIiDVVKkMAhA/ZW5k7Dj+wowhBmg6yTsXoeQD9q1xkSd9MQ66NTJUFkUEHMdOZagsigSgkSOGSI+oOurQ+RIQxhMsjqHqvnAWzhNRkB3W01BrGhJIgNKoiZzrxuyTjYgiolGiL3BocO6N5l6BCGMB1kFYzVc5cOuitrDKJDSWAuaw5DEhRmHghxurhuu45Gvt4QwwuPYRIIEw6J7BQ7PIvc8DJES0uYadKpsQa4VJPANTEgxLUWOWSTWZx5MBGZxZibnvu6FJJ+Lzy2AzKTiTEEkdyuKrv3uJR7MunoQ0sd0gXXuYmrjDXApZxEx4kBYcqVYUx5RHbSmVZzMGQ2Y2567u0SdXGPbU4572NoY53LOEncRe3yQcZVjmw3XuIIY7HlimTHCa8kBE8MCDOu9Bwnp+meVjs1KzE3Pfd2iTHO249I+4mv/WNhhVQIZzCu0vWa8S7Zq8aBAriM01zHgDDjSu+0j3NMSFiJjWmUdPu6RNlcaBBuP6CJpQdzNJCT6uUMxlX+bxkngXQc6GIF+zjNpwwGE67UUA6hQVYSGzVMZt1anUYwvQRL3KXvq1k+FmxVlm9pIQFxHOiS5WRmZUCYF6WHeaGS2KhhXurmLC9ULzF68mWLS4ynFPlgTCTFSJcWIyLxZjGR5lgGhIkxhYPdU/ku5MGwXYhXLd4usZjosc1iogdzbBcSqb9J8UUHzliiqoqwvkgrnqCuRFA+wnItVsBMtd7JxNaHoZmtad/O5tyjxmOir9ssKJoSCrnFMcpxVXUm5aSu6tK6SrwLZl7Oci1eWWk9h3IyUzMPhqe32jQOEb4uMS83RRmik3m5B3OMcly5nUk5qd26tHYTe/7byRav3rSes/XTd0k+DKsotGlMuadLEZnOhc82o9xTw9nxu6+lcQ13HuWhMIWKuC4t4jTgdLZlQCiWa5FDOa2YPRhajMXGNKLcZ5qwufB1O6RFnM/QMcpxDXcm5aSI69IiTn5UJCUFTbcMBjNu6iOTHsw0CKVbRg2zqdRgguu0gukljp7ri7jUOpMYUmt1aa0lXr6z5U9fZRkQZsbUOpYZKomNGmbG81GF6iVGj7/Rgg9el9r+pSm0Snu0JtKA02+1DAgz46mJaGDUaqdShJibnnu7RPcij21WhfowR6rQENdEZzojKYp6tCiSbdHCn2ZcBoQpZ1WRBuFlqksglE3Z5uwypZYSA/I4Iy6LzmSG1EU9WhfJL8yUGZoYGRBmhtVFGoSZ0UUQXqa8LmJ6CZa48QuXRWcSQ+qiHq2LQl9dRN8VGRAmhn5hmWkQJkbbxsTUzVmXoZYS01xHHl5xPn5frnwJSfnSo+WLBryRZfDyReuhUppJYmMbM1OXHZYZU2QYSeLouT5zuSojJFVGj1YZGuAww5IBXmRoNUwM+4BjTOMowz/hMEuJ0ZOEusRcrhYISS3Qo7WABpz+rmVAeDGZPNsmA1QSGzXsMnWeb12G6iVc716LBmx5RZdL4qUpnB7QJF4DTqcHBoS40iLkRUwSc7W5ba7miuklBsT3quhyubY0hZmhubYGnP5GZUCYGZZsaxAKyVxtbpuzzFBLcKREpbkeZi6XbEck2e7RZFsDTn9KMiDMDEu2NQgzozNrtL5sc5YZlmxjS07giTyfHzqg/oOnLKQZ5C59mmdrwOmvPQaESTF5dh10NAiTor9rYFLqTx2WFGopMc3xcBxd7BOBtISJodmwBpzewA0IE8OyYQ3CxOhsGBPDvxEwvcQ05yHmYh8JIpIM92kyrAEn92+DwbywXFiDMC88F7atWYdh3wgMSJpyl9HFvhFEJBfu01xYA05v3waEiWG5sAZhYvj7f9ucJYblwgbEP55EOBeGbR8d2P7REKPyTPHqyR4lYatJg+zpwInsAZw/RAcGuWimRfZdTmxATnskrM0tyLLDupBoFBx9AJTrNzghBnpOH5SNVJKJhjLmogkXTblopkWqT/IoXMxRcy5acFHi2HLHh/Pat8en8kJnfEw0iZhoykUzLXLGxxTnXHHBRYljyxlfhxwKOj1/Eu244piLJlw05aKZFuHxcdScixZclDi23PGREzhvjE+fB7dLbQw3UuTpX7QguWjKRTMtcsbHbM254oKLEseWGp+6RqOO7R+Ksnqo0ipTF2nG/dEYAhpcXQH5pNitcnGVqCH+Gr/eNJdwYWZSbIqyqeEQDVff1+q+i1jftbnb621WPsobL4fGsngWl1KGYLeW6os7UX8kGABd+qQzggPQHnkwupORneCnnRGcdOb4BRy39snHwQiO8HP8OBzBaXpPuxEc2/bIIVaOBO9i9HbI6h7T57R8zHeHxgbuGok7Of32oAfHcIN+FIaDqNOHXLNU93i8z+CWktTqDNpR0Bn24BrGcBiK0x5figqu5xx5+ATXyjK4+9C+wlphdyhudayLojr2EIagb1897xv7dJ+VD/mfcB9IhA59Nwp6XJQ5XDGSV8xumntwjDLNKxjIKIdbT2WyklSsyvQFLs1ZqaS0VV+Tu/0LAAD//wMAUEsDBAoAAAAAAAAAIQDsbt+8AygAAAMoAAATAAAAeGwvbWVkaWEvaW1hZ2UxLnBuZ4lQTkcNChoKAAAADUlIRFIAAADzAAAA8wgGAAABJPEQqQAAAAFzUkdCAK7OHOkAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAACHVAAAh1QEEnLSdAAAnmElEQVR4Xu2de6xt+1XXV2nP3mvNee89e685NzeSaBFLLYKUEjVGUIxVwFoSUGKUR0tCiFFjqpFIW6KNKfiHRqLWRIkkFcsjKgSUlxpj/8AYA61ove09e859zrGlhNbSUB59mfpYY94xpmONPX7v33ysfX6fZGT9fuPxHeP3W2ufu+85e6+1KZwUD86eegU83jx19X/BBueUuJrMMgRha5Y8iBQIPXnyABqzNAE0YR8f7Luq/Ye0HpypkBA8kg0BJFujnHgNRUkpJ+C1k9xEjiGtxApD3fX5/c/DbRr8lNKGhAO07+urv4muMEiMiwJaE1oPTkTuCVP+Ea5iiU1MiwU1h7214EBIE5eWSkwR1ATXUYFPoZYjm8q9Fe9EBdkUlwNJA/gIwyPZEEglVIgPMjgOBA+jidgw5QU3JmShSyg0Pwlbs6yNfcUmPS0ADagJrfuq+Z4hWCgUUqAvKbCu3n8c3dMATXBpxCfHGy4mhbM2smFr1NXNJ3E5MMlQk52UhOHxPXX97OAUQIzn8UeAr7242TUfweUINZHCg+2a76b9EIhFCowNHMK+eVa04lDB6+rq9fBIddb6HA0hn9fQ2qoT2sRGkJZM7qurr+YTkw3BA9wnY0BXt/8Ul35IAQL8hz8oPoHbEa0pgPmfNOkZMRVwv000uKEPIDp7U8DUWPpo7zUIT4K1qcgmRjH5GEx0oS8+DUKH8M7nibSerJnEVDjbAByXiIwnNeXFcm0STmoo8RXL2pRDwvDIbQgWCoXC3eHwreY3+fxRR35bzqoJGdo3d1WXYRvGNajrEKZ6l+5i0FCrHC4U7ZZtBzPFyO+Km3jLZvNZuBxw5Wfnpm4/wJtq65ihTDXgj9ELxqeJzOF73yFnOYwP2iCm4cDfVc3P0npwGoC4KweQOT66uIyHROCRG48Bg79qfw23k8D7ETSPFovCR4jn+DamIcnQHYSrLko3VrSr9tcQsxnk0SMg49IoZ0g+wNcmfHJu4VukDcXp6v0vQ4wb+PmjtvaB59K6r/Zv5vsgpKAmwv1aHJB+qpGGYaMOwfNlndzjMoyQwoe75vfi0kq24abCd6DDgd8Kj775lAePUx06WlcrfH6zeRqXR8MPjgM+zSCHDF1emPKlP1TXiiZGPngkGwIeuHJ9tGROSH8roUI8P2etj1ZoPyspw6dCWvTY1e1n4JEDsZw9R6Qw7bVmj6v7X4JLFa2Go8Wvz576AlO/yUlpDP8+TPUpOkBqfRS2hjSQKcfmt9UBrvgs+AwqmTp/MWIHPZkDFgqFQqFQKJwc9F0W/47rTn3nJQ9Fj3119SZ45ECM59H6ZMg59ElcgO+QIQeh3JuqedvgWAMxz4TrcrSYq2Y2TEP4DGiL+9Qvgs+hnt8049+Rh+A6tCt+ktCBTv7gUxxgloPLJq6GWpx8Uotj05UxW24yckjaa01lHi4HbHtNi9PV7fshx6WZDU1YG4AwxaSP72mt+QBYP9zc/k1D8PO8LOQSvNm1b6ABuWF4wOTDpRGtLppQMS3Xt57y+rr5TVnjo+Hbx0mIEOXKx1Deu3n68+ExVA/isT1HfATkQL41rjwfPZ9ewUhR2HPfo+rilfBIvtxDcL2+av4+Lo+QMyXPIMVkgzl439nTL8flOA9/5MZ9sA5GKzSJ8YaDw4LMOWzu4TIbPnOoQGG/2/8l3N4i5KAcyOeGbisxPXCZHxIPOUAqvOfgUIieJbSQD2OzIfkArWX8llXNB4aCA+Sj9eBUOARejMswbKKHbx7ejstbwLvO0XDcIMYfhe9F5JMGOQBf+xCarxI7AORSvlxzHxn8AC34JZQP8HVWZBMy2g8BC6586aN8MnSPaD5Cq7HlGzl8Ie1weUs0RFDWaYbhAbknyK/VACZ/EDYBioU24fmmtQnIOfyh9s9pPTgt+OTcIqrIA9IdDoE2BBx0u+ZvhcwUkjsSWuSbT3nwGDUYYquN1g0pDM2lfN+6EH0gNH+ED0fwvStug2p98zkxNUHIBlpDGj5kmJAankNr7jt8o/QpXI746BqRDcnQpYprPolPDkf25WixUP0jQgUp5mrqinN8+nNfiLYRlwjFTY8mXHGOb2633X9viG4StoOGDjFqnTevhnVo/ayMw4pHwjY8xExxWx3HN88bk2B3tv9d8EjxnI1DtbIfGtBEwSf9OZtr2pq+yZ8F0xC94bdncKniinfV/VfhcoT6HQqP3hNhUlyDaoTU+OQe/k/rH+By+Hv3mJlmB4bkFvzujgjV43YebA1TB3LVp+pH4zuYKUf7nhlw1dlis2EbDpe3oMFDa201ixAyUOjwofmzEjpYX+2/E5dGVn1gDh80ZOCYmlXCD2Jaa4+FQqFQKBQKhUKhUCgUCoVCEPAXS9fVC5/RCWsy2z5mXVgAegL4kzDVE8L7yDU8FhKhS+WXmwK9IXJOaK5cMz4x0IVNdXFT6mvauXucNNoFuQjJJXgPbhj2IrQmpsedgi4g5iJkLRmGnYR+cqjsQ4Zhb1JqTw5+2JgDp9ankqN/Su3q4Zcz9yHhtyJlf2m235ycAujJH0+eo8s0/UJ/hncWox64zUYuXZMG+XP1WSWHU936feH+Xv2FGDbi+qlXivEcLZ/7uqr967h0AnU3+GnwNrq6/d9DrjAMH+GKr5KQoXmuLd8njssB1x7gPlfcBOTY8ijuyiN88xYn5FAAvOpxOSDrTDrk53Hfnj6AFhm6XvCdN6/G7S1kf7nv7106/7QiZO/VkWtAkwb323LI0OWNq5b7Tbmm2hBII4dWVnINZNIBv+nwPDYFmj7tbb1N/hByaGSDDntdN/8GXcHYLkuLmfJ9MGn6YprHpJnSC7Bpz4ppEO6zDWqKuTSXxnY+155j0wHIZ9OYFGhsak4xbhg6QvpN+aZ6X2z1ObVj+oBfGoZGTP5Z8GkO8b5uP43bI3gtaXHD0FFeDK76rt7/sZw9YC0NQ8ZZ/utmU5tihNSaFZ/hcHmErY7Hch0MdDQtkz8GrmPTNMVcc1DclZcVaJa7odScSl8ahrOQW08yxcxWUhrKOtLifrlOMZRxotWGGMrcmr3bPHVF68F5gK9DgdqUem+mbnK92/9JXAZDlyANw7fi6HbWhdLtmu+Gx37XfG2KjiR1riBSmsk62nO/pg0+m2HagG8ctwM81zfODdNGyHd4ov+iKycUk94kmAbnhu4jTH6OK+e924uX8j7cIO67t8W0PbdHhxkgbgJycHlLk5B7gudrOT7foWfBNABAsdHEu5WY6jg+OZzH55dfzXuie0TGtDXtOTx2s2v+PLq90PQkMueoHxqGjrDFsiMbyffmsA2Jy3ENj5o/FalLhPpjkDqatqmXzww+OcmkNHlQ7/8yLo3kPARoST1fXwo+WjHvvpV7TifQ7J2bzUtwGwQflAYnQ7fXRYUg+5BRbEjKhNTjvYiUnprepMQ243UmjdwHAb05e9Ejtwfn93/7kHCAckKJrYuGhsdtMLyWtK537TvQNZCir9FV+x+mXmQYygbXNPWI7dvt9l9v0pwUn6YxQ/GaXIcyzWryx8B1SBft8F85N7zeBGnidh6ooWxMw2iGKQNyD2h5OSHtm6r9Gzn70Md1uTRlHPYmw5QBzTcrtgEoZsu5ru5/CS5vIWtMGiGABv1KTi49XN5Cxkw/IkyzkKH7CFtsVnyGsOXwGK1N+T69bEB9Dg1cjsTM6zsH5PnmTgYNkTqIqZ77ZU5Kz9BarTcZum4R2kPi0l+EXANxHVoPB6737x6ciOw35AhfCpoe35vWgNzHABpk6FoHNFCuwTSd0IM/3O1/H9W47JD7p7DMCeTj8giTP4Zhrl3zEdyuDxjwfZvqt/gcGnLes6mfHQ5lyPfRWRrb7GD0We/otnIK5x2hA+L2FvBREZQzWt2Onz5qwqbpC/XDbTQ+Gjeb+rOpHzcMH+GKrxqPwYffqMR1EHNfSko/Wy3FbDknAQ0/1yFSLi2ltoDQ5cVeoqxb4slYwwwnA1wON3R7c1Rv+LydKXhus3mK90Z3MKn1Jwkd2PfgdElk6A4iR22oRkzNnYRfgu9lxFwa9SFDtzehNbF9ngi6qnkbXU7ui+JauXRpxpxzPpHQBfLLXPpSaRY+U2Ei6IL5ZZvWNg5/grwRl0dPoLZ/WDffROvCCqAno6v3H+dPlGn94OypV/B9oVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQWC38R31oLfe2dWEl3NTtB8cn6OzyNfJJ4ntay71r/Xiz2cK6MCP8SejO919Je/LxNdBXV2/CpRWuA/bcZnNGax4fkgvTQpfNL/2mvvquITgBR33YI60LmaBLXfpyeX94/BC+28L1rvlzQ0LBH/gNR7pQutS1wWdb64yrpT+/ehkujy4yFfmk5NIFSC+37p1DXtQUlzW1tvZYQKa6eAn1mbIX7zFln5Mi5lJCL0/24IYpXvjmU558fOKAg5OhywrP963RSK0NmSE0/04Re3hZR4ZhL2LyNcOwF7yG3pb5TgOH7erm47gNgi6LX1ooKXUpvakmpvZk4BcUc9Cb6vLHUjVSoJ7drvlwSv+U2ieOuS8qVz96ksnQfdpMdShfLdlfM0y14pvnQ1e3/yek90lzXe2/BZdZoIsD66r9Nbq96HftA16P7ixoerxPV7W/OjhPETqIdkjA5A+B9Puq/Si6stDX7S/ZZg/BpEH+HD0WgS7IdgCI9bv9D+E2CJc2QXmUy/fkcxGSK3HVpmivHjocNwxZkbl8fVi8CB5NcUL6tBwNyAvN5YahW1DMlrMq+KFMQ8scUx4nNo/20ofLAbkHZA3HFuNQHjcMHXFTN8MPPZjiq8N2GAnluvJD43yv1dryCc0nceVAnAxdVnzzFsf3UDzPVPOuzeae5pf5MkerMWH6WF3QuK7awwgvIHsS4IM5cTvC8021Ep4/ONYGHcR3QFfeoFW1v47bIyB2fe/4k+d8+/ow9GZ6w76++N2mHoc5f83V3xUnhl6eubOTczBNi/to7eoJcV/Dklv45gGuuA8+fRYj13AmDanvmxeCrbar2vfjcswD66vme9A9YKoPgeuja3lyDaXVc59JP0dviU2T+7WcHLPY+s9OrkFsOhTTcqa+CFtPW+/UuaCeDF3LkmMYWa/tH57f/6O4vRX3gWpSaonQfShUn6qTDAxAhq4oTPWhfh+mqJ1iToA+ZQ63y5DjcDIX9mS0HwKI3PvCdckwFISsc+mE9NG0Q+on4b3bi5dqQ/DhXIPenLWvweWIVvPI0CuUXBrP7y6+Bre3NPm+P39m/GUBCeRRLl9zyH/4Lv4huuaDmmuDAa44wGNa3sOzdvyhN5uOi8P//nwMl0fc7Jrvw2Uw2jzgM/lxeQuq8cnB7Xz4DGUbTvpt+SaNpeFzmWYnTDGqs9Wb/LMgm/NhpT23eWaPaQPgw+UI+XhMywvBVT+FPvik35anGaYMDL66/YD0T4ppGI4tLv9Cn+vxGlN9CC6N3D1gzQ3dA493+9+PyyO0XIlPTlZ8G5pyNL+vLxSXxhQ9TJqhfk6OOYNJaepz2FyHAh1bv5x9cGmcPaVXrjm9gYaxTWWdSSfnoWhezTAlGV+tlJ65ZzaS2kirlZop+iaoBzcMZcNHM7bvVDOrUKN+1/7A4AiED3r4jvHf4vLYP9dhMqPNDb4cZyOdvmp+BF3T0VX7b40dVPKfN5tnaHhNk8diDGW80OpDDGVGbLEUcuuppAzuUydzqF+socyIyZdiKDNAe/5oyglF05qElCa81qQTq9/V7V+BWs0wZbwkk48b6GFKEFCLy+xnjK2L4UU5hvRZE+ALMVkziBzw8fFfRvOxQYSh+SQ+ORr9bv8OU9+s+DQxxbmf6/jomQxTBrQ4GIaP4uhy1gBanAxTVEx5pjqXXr+9/AOunGS0gSW2HM3v0nNB/chMPkLby1zNFwvXHBwHTJqufq54VmQj+stzbhg6onO8B6apjiP7kGH41kXIHP7I/YBpLw3DRiinry6/Tavp66u34vIIyiV7VF1+FYYGSIceJ4MGwO0I+blhyBufGlMPzafhE5c63Mf9JijHJ5fg+mQYOsIWy4JPc24Y8ia2ZrSq+WvoHuAxdB310OLAzXb/elPMh9gaaRgaMfmzQg1ko646ft9pGSf4H9f9dvtbKU8+hmCqAb808tviEpPfBtVwba7j+8c1/GcQQwNcY1JoANzewhbnfsqz5adg0jX5ppgB0LRNvXzm8MlJBho82F5+OW5VTENw/zBs/f9/azA3g74yh8mn+VPhmqY1xzUDxF05yVCTm13z/egKwmfAXIcYZxV62l7Li8VHJ7YX1B0Kh3dTmJyUIXG56Z5q/gIuj4jV1gAtbuDrdvs3mGI54FrdzvBTogn9cs5qJOVSZB1pcU2ZkwPZZ4oeBNc29Yrtb9LLTs4moNVV7c/hdjL4zHRRZOieBNLP1Qd0+urim3E7HV3d/nzKBfnU5boUQM4q17l74XLUBoP3BEP3UU4I19vLPwuPsfXB0PC4DcJUxzVjtU2QNteXvhz4aKX0yz2vkdRGstakl9JDg/pww1AWuJ5NP7avTXMyUhr61OY8EF0Qacp9DjQt2SOlX85ZvfFpasrx9ec6GOiQFn/MqY/LUVfTl3vC5OdoepPi09CW8y82mxfjcoByZY2pPpTrev9urUcufakz9jm7/OPoGoDPf8TlEZSP21uMepac7ECzftd+VDblw0jDlBHp+x9V+6Xg66v90QdoarUxcB1YT6WLy1vIGPwCIM2hGaYNyP2smJrzYW05uByw7U0aoYAOaeXQ1GY06dr83NB9C1tsMnyG8snB5RGa36YTgmsmX6QG//AU2cPWj3JNOa74pBz+uP53pubcb8ohbnbt8HfJBOX32+bbed3z5/c/16bjA2kP+rv2B9EdDNQ/PsyDWys3Z+3Rf5c5NItcc8D3/K75HNwugzacNqwJrVbTJEK0JVSbQ4MDPpNmSK8cGpMAAzw6e/p34jYK2yEgJuMph56qNvecAGmm6iRDA+Q4EC5H+AFlPLZfrjrYk6EL3mhm/PGm2D6E1F4UGibHoXA5IDVN+qF9c+RPMZeJXDrJwCA5huEapjWg7aXPREie1geX41rT03whQD0ZupYn51BcQ9Oj7+pxe4uUOVy1EOt2zYdwO+z7bfuneY2t3hfQyKEzCbmG0zQOl/vf4DFEn+bxMSxxYssN0XGRUysrIRfmyhu0xMcThOhPiZxhio8n8M2fHRrMZ0B+EL7mmD5oZE3AfDk/aMQnbxX4DkqHcuWv9eA+c/ucjwjJXRwatK8bv18HwXwbvnk2QvrZ8NXg/Ww1Pjmrgwa1DcwPRYYhKyG5ktBekpBa3iuk7uRwHS7l8Cm1oaT0gn8IsdWSdqz+4tDgpgPkOBhdUF+1v4KuLIAeaaMrGpMG6efosRj04c+mg+Q+HPUx9bORUuuir/avw+XdhS4O3lkHXcn4PhHU22aYasU3z4eY/qtnikPNfTlz9ztZUp5kqu12zYdTdGKhnmTXVfuvMOSN1ED33YMOF3NIfkEx9UBKXWrvrm4+EVt7UtycPf35w2PEZVGNNAx7EZOvGYadxNbdCUIPH5pvIrU2dIbQ/DsHHVw+ugi9MMg3GaZ44Zuf0uPOMtelzNGDmKvPSUEXIh9zQhc/tfZUPe4MU10U18upLbXee9YO31gWPJniSckNzQbW1+2n0V3w5Xq7fx1c3sNN/Sw9yXShQ8ICUP+l57iT8Evlj1NeNL0HJvWZul+BwS+b1vAL3rQmG5IddFXzRlyqumAPq/a1Ml6YkcebzZYunj8JrrUWA8Z41b5l3NfNzwzBwjrgT5prrcUKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFU0G+jwbB/cbY9vLL0FUoFHLBv/DIMKTGwDAcVIvuW/5HZ83w6ffSPyQjsH949vTLcVsoPLnILxQyDA9ocTAMq3EMOb8QtViIX/MBmq9QuBPwF/eR3bv8Ikwx5mB4NWizcV+3239Y+sCGxANyXyisEv7i5YbhAVf8lJHn4Wckv+YrFBblFzb3L0wvSP5i5YbhJ46+uvw2fgf8Tmy+QmFy5AtPGqYtCszx6Hz/lbg94qZuP7CGOeWd8b30wbpQiIa/sKRhymrpt/uflPPK/RrRZtR8hUIU/MWU40WVWu+LnJkbpkxKrj7a7HJfKAzwF4bJMDWZ3HoafG6XYckk5O4h9Wifs0fhjpH6AjG9yEz+HNxUzb/k+qHWV/vfQKlscH10DZj8oWg6OXQLJwJ/AWiGaVnQ9KV1VfMdmD4ZvB+6JoX3MxmmZoFrTtWjUPB6YYNh+mTM1cPHMH0StF58XThR+JOqGaZNhtaTG6bNwhL9bIZpk8H7zNm3MBFd3XyCP5FzPpmmfkvMsgS2c859fj4L9eXrwkrhTxo3DK+GNc6UEzjfc5tn9rhdHPlakPvCSujr/W/yJ4fbOzebl2DanUA7o8m6+uq75PlhD34t32RYeqe46+d7Ilnjk8lfaGQYWpS1zsUJmUmeYa1nuvPQxWuGKV7E1OTiXZvNPT73UnNwYubg84Mdiu9haFaoP269eHjWDm+u8Gh78Yf4GYZgYXpuqqbPceH8ySM96eur/XcOyRmQ2ugOwlTLdcG6XfvvMXSEzOvr9h9haID8uI2G98ihR9zU7S9q2povFFmfolXwgF+472VrNS7rqvZVWJ4E10SXiilH+l153DB0RGxM0lfNzeGO3oJbJ6Ttq+/ium4+yTW9rNp/C5YboVy+pn0hA/xSpWFKEJoON0yLZtSqLl+DLi9s/UdNRxy3RlI1ZM7hC/pjrhoJ3ItPLx9IR7PDd1U/hGnBHAZ7CddCd2GN8CdKM0zzZqytm1ejy4itR2pMGoZHTH7AFuNQnivXR6s/b/6wj5YG1ZkM06KRWrl0n0j4ZXLDcBKjXt18Cl0jvn1GjYBc3A5odS49V3xKZF/TLNwPj9fbi9cPAQdUR7U2THnX9y5e6avhA9ch3VzaTwSPN5stv7gpLhD+IgWXwcTOw8/C7eFmcx9TBsiP2yi4vskwNRhTvdQ25fmQUgvk/ItLgOZJnauwEnyfSNuTrvlNuRqUKw3DSWi6YBi2InNt9TxGcb7mmPxLIGeB9XXV/CfcFiR0YdwwtBiuOUzxUD+HcsgenzWvwNAiQH85E4ZUtBxTreaT+OTMCc2zpplWA7+ctVxSyBymuX01eL1P/hoInVnmwbrftT+IWy98e03Jdd3+M5pj6VlWT1+3f7vf7v8Lbmdn/Mms6urX0XUExA4vwge4PYI/ydwwfIQrfmr4nIfHbbnd9uIbTDF4XiAGzxO6ZkfOLvdPLHQR3DA0O779Y2eNrYuF9wN7/iXN78HQpPCe6DrCFHPVcXzzpiZk5jsNv4ilL2OY4Vz/d2I5H+25YUjFJ2cK+HxLz4Bbldj5um37FaE1OeFzLznH6vC5DNulxV6obx3lgfn8dNGj7cVLfbWnZi0zgHVnF69F14jvPXXb5htxeYRvvWSoq9sfw+0Rvpo872ZTf7ZPzZ2DLoEbhqxodWSY4k1MnU+/GN0pWdsspnlsflsd4Iqb4NrSMMWblNqThB845uBaPVi3a4ZPIPSF6nB7BNc15WiE5uekq5ufxmUQ9FnMc+O6K4qH3GdoPsD7SMMUL2LrTppusznHpTf8olyGJVZ8cnkOrbmPY/LPRUrvrrp47dKzh/a31YToUa6PYYkRmedTc/LQocn6qv1SDHkjNUyG6Uf4xLq6/Qy6rPmAKz4Hqf3XML9tBoq78ghbHtexGaZHkUtn1fBDph40RsNWQzEe5z7uJzTf3Njm8yG1PifaDNw3zlo3vzCuWZxji5mgmr7avwldwZAGGbrvFrkPF6oV0r+v239M+VpNiNYc2Ga1EVs3JaZ5YuaMrcFlFNTzZtd8BF13k/GgaOiehVz9lpjdBc3EDUMqt/In+KypFGgu3A7IvS+xdbHwfnSO6+rqleg6fehQ3DA0C9Cv3zW/gtsj5FxDbt1+GsNHUBy3q4OfwdewdHXkmu+mbj+4xDlp/iV6T8qSh4rpbapZ6gyh9OfPvIzOoBmmrZ5cs859buo3Z8/ZWeKQpl58FjIMqU8+7K93+6/DrVo/h2H7WdD6z2HYfvPfz/ZfwPeEzJeGaUeY/FMg57DNdXLQYeY+VGg/U77Lv6R1u/3fxXGS6HbN12j6cxuOM6L5bXtNA9B0poZ6LtF7EpY8TK6+vhrUL8b686uXoYyRm137H7RaMEw5IiVvsF37TkwxAnOrtZ6GMla0PE1HyyP67dVP2OK54bPN2Xc25j6YqZfRX1+9W8ammBl+KZ90cxlKj2g5ZJgyouWkWOibDrggXdxGk0PDFzkzrLtt809we5rQoeThYugD/gnF1g/8D+7VX4zbEa3GpCGh2hyGkkdoedwwbUTLIcOUES2HG6YdoeXFGkpakXmwvz67+BO49SKkH9BXzY/gMhrqGdp7deQ8SKiGK5/i0jA8ovlMSC3NDv9v+iFMV9FquJlyhmKF0Byeq/m5DcUGurp9v1YjDdOdmHKlHjdMGTH5TYTmS6g+VWcVyEO4DmQ6NPld9ZzQfI0cGhqk6zJMh0+O+HktrhmWjPjGrFa3H8SS4NlzYdMFf1c1P0s5plyT34RJq6v3P+Wj5ZNzctChfA7GczXDNCeQm/r5zKE9NUjDx7BkQIuDYVilr5tPyTf2N9VCHuTjVoXXcsPwgBY3GZZEoWmEah+SXuybC3B9zTDNSUzN6uCHAOvr/U9gyImsdRmWjWi+UEzasdj0Hmwvv4zi0jDFiC3PpdPt2l81xThc58i2zTdgyhEUx20yufQ0DdL2NSxzclO1Px5buzpiDsFrNMM0J5Ab+l9mqR/aMwTSNhmmGdFquGHaUR66ZuudE02b9wTrq1Z9R1XiUDzrf5lDck8Kn0NRjnzXDPK76jmmfO6XOTJfxtcCzUX2sGq/lX4GmZvM1Wpd/rXgmonH4X29tFyXhoTyY7V43Cd/9dAhUg8TWm/KJ7/JMG1E8y2Ja15JbK5P/pxo88h54f3MaY0pR9hiGqH5GqSRQ2tRch8k5N/9cvXMoZEbOpvPGWPyfPLnRs7jmk+Lh54r9VdDqV9o31XSbfffyw8x96Fy9Jp7Zl9oLmkYHrHF+m3z7TxuyluaXHPNeba13mUydLC5D2jqx2fhcdrDx8qia4DnrA2a2WWYPqDFwTC8OrTZQuemb8FxOxuhc64afpi5D+TT02c2H501wc/kMixZLbY5+TlseYArnhs+05x9J0UeZu7DmXqFzgG5/a75WtyuCjqLNAzfugOZJ+Nr4QF+lCxuB/r66vvk7NIw9QiTfwpcs9wJljhkzn5zzh0CndF0VpPPVrMGcs215BnXfL/R0KGWOBj0NL0HGMHnI8PQiMm/FvjsmmHacd69yy9C96qQMwOwf9+9OmjeJd4DjGbnhqHT50F98cXyUHMfUPaD/cNN/aycS3K9vfiDuBxw5S8NzNZXzd+jtc2GghXimo+fwZYHuOK5CZnt5LnZNf8zx0FD62N6Uk2/bf4qugZitOaA5pLzyVlNeWtAm4nPajJMPcIWMxGabyOm/8lAh0s9ZFc13xGjYaqBz786fDv2/bgd8NEP7T81NDO3vm7/NYbhVymHX6qQhuHFMc0SM29ILhFTIyGNHFqrJtchuY7NMP0IWwzg9dIw5QhbbCkOf9j9Rz63Zpi6CkJn6nb7r7fV+MRchunedPfuvypV4+Tgh/Q9NOX5GJZYseVyLVOOJCR3DuT8/JH714BpHj6rFjcRks/1XYYl3jy32Zzh8u4Te1G8ThqmeBFT09fN2211MZpTQvNww9DimObR/OQbbNcevk50tFoX8LneR/rMMMWL1PqTJeXAvFYapnjjU8f1ZT5fc2TeEtAMNAffk28JUvubamN1qU4zTLESW3engEO/Z1M/S2ufS7Dl3dQvvKsDbr1x9ZYxyrfVAI+2Fy/1yZsK6v3Lm01NM6xhnufP738uukZ+abOpUmaLrbXV+WrG9L2z0KX5Xt5UDP237Z/B7RGpM8bW5YB6P7/Zfc5h+6IXvPMRenbK96m5OW/+SIj2FPB5l55lcdZ0ETFzyPltGjJ3LqAf/bMUuibFdU4ed+Xg9hau+NRQf24YenKRF7H0xbxrs7kH/V3vJ0VzarOC7/DF8zHcqtjqczNXD9d5THFXHQeeF8iF5wlds9Ptmrcf/rfu7+C2oEFPKli/a9+B7kWgOXB7Cy3mqjFBdbH1LqbSDJ1Z1nxks3ma+4ckC755U0NzcMNQgVjj5WjzaHstj+OKc7geWOqvXvr2NQH95UwYsuKTmytnDmgObhgqSOhTCXC7micRSJkl1zlIRxqGk9B0wTAcjU2H/PDYVftPDE6GrbZwQtATOcUT+rDavxmXwfjMw+f2yc+N1l8aps7C2Ff8/LuJ1Bn7uv1FXGZhnJ+ZfGupggV+cegafLhMgnTh52nRNSJ7mqA8V25ftR/11XyS8b1PwJTX1c0nfTV8IC1pGC6EwC8v52VyLc0wzZuxdnup/jt1QeemfuHfiZPu3GCYVlgj/IlK+WeJftf+ANeShmnRkE63a9+ArkXp6vYzwzyHR3QtynV1+Zrcd20yTAtC0yHDlEIq8lJ9L/i62r+O13qZ49MRfeGa6JoV3n8tc6AriUfVxSu5pq9huZGYmkIk/IJTL5zXk4b03WT8ixSpje7JWbpnzr59tX+zpq35UgAN+LsO3Bamhj95j7YXXwG+/vzqZUPQE6rH7azQT5pxw9BJIc9wOMQiP5lF/XHrBZ9bGqYU5kJefOgTscYnjc7ADUOLsta5OGucqRDJml9oOeDnc1lfX731cAkvxtIB2INfyzcZlt4JDof5LO2MYF29/zimFdYAf3K0/Rp4bvPMfk3zTMEaz8dfC9wwXFgj/EniTxr55sDUb4lZlsB2zrnPz2cB6+rm1o+NFk4E/kTy/RCcEN5XM0ybhSX62QzTJkPryQ3TCqcIfxL5k0q+qZC9TIbpkzFXDx/D9EnAd1MpPEnIF9cULzTew2SYOilz9uuqqzfyfibD9Cxo+twwrXCXkU92rheAScfkz0Ff7X+D64daXzU/ilLZ4ProGjD5Q0itL9xxtBdZ7hdNbj0N6uFjWDIJuXvwuU2GqYXC8QtG7smXSi4dF3J2bpgyKal95MypeoXC0YsKXapvbcgZ+b7b7n9qSFoxfF5pmFIoxMFfSPyFpflgvyQwg+ndNvrzy69aw4wAvzPNMK1QmBbthWf1Ve3bYP8kwu+EG4ZHyP94c/8CXYXCcvAXK5jJB8j9qcPPqJ1Ni4NhuFBYJ/KFyl+85O+qfSd9APd158/8DnSvAj4bNwxvntte/jYtDoYphcLd4PD/sv9Lvrj5C578mg8I9QOmmPS7YmAYHtDiYBguFJ5cHp49/XL5xaB9oTw4a16h+QFfvysGhmFrbaFQyMSD7eWXa19g/AvPFkNXoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhUKhUEhhs/l/OW6qWhK8DdwAAAAASUVORK5CYIJQSwMEFAAGAAgAAAAhAA2v6R2OAgAAdwUAABgAAAB4bC9kcmF3aW5ncy9kcmF3aW5nMS54bWycVNtunDAQfa/Uf7D8TjCEvaFlo71RRYraKGo/wDEmWAUb2c7uRlH+vWMbskrbqBceYDwznss5MyyvTl2LDlwboWSBkwuCEZdMVUI+FPjb1zKaY2QslRVtleQFfuIGX60+flieKp0fzU4jCCBNDscCN9b2eRwb1vCOmgvVcwnWWumOWjjqh7jS9AihuzZOCZnGptecVqbh3O6CBQ/x6H9E66iQeOUrs0e15W27lqxRGvFK2LUpMHTgtINPrVUXvJlqV2QZu5ac6COA8KWuV8mCTMjZ5lTerNVxvOLEUefsgzeovbcPe85l1Z9zJov5u0nTUOfPSS+n2eR3icd0vWAhrzzcCnarhyI+H241ElWBU4wk7YDgO25EhxLAiOb8ZG+MHST0qEWBn8sy3Uz2ZRaVIEUZ2WTRZp8tojK9nO/TWblNL6cv7nYyzRmwa2GwrquR1WT6C6+dYFoZVdsLprpY1bVgfJwTmJIkiz2vvspnMjwRfOfuRc4vAiPlnhccr5axr378+i4Cv67jc/MBCpoDPDeKfTdIqm1D5QNfm54zCxvhg/nJgJvB3Qd6g+N9K/pStDA6NHfy0O5frUToeKfYY8elDXuheeuBM43oDUY65909B5b0dZVgxGAhLVDVayHtu0Sl8zUhi3QTbSdkC0TN9tF6kc2iGdnPMpLNk22yDURl+aPh0D5td714ZSr7Z6bIwNSBtgUm77EQEHJIGau5ZY0TawDvDgAPzL0aPNJncB0Npnf80fxUa9hemgN86AQ8+T3F6GnI7OlHzFlgUmAqADawjYeQZ4zRa2M/cdUhJwDKUIiHlR5gcILr6AITda7Ci6+bxVoBBO6ope6K83rzFxp07p+5+gEAAP//AwBQSwMEFAAGAAgAAAAhAJtbMMutAQAATgMAABAACAFkb2NQcm9wcy9hcHAueG1sIKIEASigAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnJPBbtQwEIbvSLxD5HvX2YIqtHJcwRbUAxUr7bb3wZnsWjh2ZE+jDS/AY/AMfQbKe3WSqGkWOHGbmX/8+/PYVpfH2mUtxmSDL8RykYsMvQml9ftC3O4+nb0TWSLwJbjgsRAdJnGpX79SmxgajGQxZWzhUyEORM1KymQOWENasOxZqUKsgTiNexmqyhq8Cua+Rk/yPM8vJB4JfYnlWTMZitFx1dL/mpbB9Hzpbtc1DKzV+6Zx1gDxKfWNNTGkUFH28WjQKTkXFdNt0dxHS53OlZynamvA4ZqNdQUuoZIvBXWN0A9tAzYmrVpatWgoxCzZ7zy2c5F9hYQ9TiFaiBY8MVbfNiZD7JpEUf/6Ae7x4ffPGrItdLwTxMcHJbl31Idwvmwe27d6OTRwcNrYG4xMLJzS7iw5TF+qDUT6B/xyDj8wjOgjzsA47jnnG07PO/3hfQMe9hhZmKJ1qBvwHZem6LP139JtswtXQPg87NOi2h4gYsn3M13GVFDXPOfo2OQDD70/7mk+pWl9AL/H8tnib6F/OXfj99DLi0X+JudHMasp+fIR9BMAAAD//wMAUEsDBBQABgAIAAAAIQC5bXKbTwQAAAgUAAAnAAAAeGwvcHJpbnRlclNldHRpbmdzL3ByaW50ZXJTZXR0aW5nczEuYmlu7FdbbxtFFD7nm/Hs2Ikvid3USXPZuCRpS5smJSkB0tbBtEmhLYVAKaEgRWwlkKpUCuKhT0SVeEEIIR4r8R/4DTzxD3jhhyAhZM7ZXdsprSLXjSCCnNXYc9k555tzm7PX6Qot0CLNUUjrdJe26XP5/YK6JbZr+I1Ol82vTExZetS34CPpBXQbTBA2VkYrImP/iYWlSmj9/11CY3Pr/pZMfjuUrsiL+m7GEf1pR3KECftNuUGbtEX3pYW0KmffSrXwqYxv0j36UrShvQZdo/NPPYRiaAZEP5rvpMsRG7AxFhm4iFn6RVsSmcHugTdZznEf+pFHAUVDOV2FQbwNATyyykhnWBchfNhyJic8AwQmkBd9KJL7nthIlYjz8ERGmpWWCV0YhJSPGaYCmAot/siwszuBrXtbp6LO+tD40D4mSAQXAvaGSsk2xcKOZcoPZkEDgoIGI/YhDJUVrq0ZX6O7keijIwgOsgNZ5CBnN3kucNGUMMCDXOYKjmAIR1E1wxjBMYxiDOOYQIhJ1HAcL2AK05jBCZzEKbzIp/kMz/JZnuN5Pscv8QIv8nl+GUv8Cl7Fa1jGBVzEJdSxwq+jwW/4ncu4glWs4SrexFu4BoJic7HabU3Aqd5tzgo4W8+bgilyiQfMIMqocIoOMTo7asfsuJ1wgo5rfJxTdHyCT/IpFnQ4E81GZ6M5PIaOlxCjM8t8gS/yJa5zig6XXRucVXDXcQNv4ybewbu+to738D5u4QPcxofY8E3+CHfwMT4BmcTjOhbh2Le4n2P96gkS/bojbsgdddVgOBjhYzzKYzzOEyZqH4ErU1yZ5soMV0jM7yfhByiTGlyNTeJ9EKf0JetLiUcbcXWTMbHumHzi5CxTftK5wHmXdTnX5/pd3qmji7Ex6MqGxL2FU15U74cT73dGAlMM0gogIw6mFuHYXeQ4uijCE+kSXep97bOO53k8UYW8sKLwNfR2KUVjt75EoSYqK/2sPAsSHY/6iJZlfE7a7xLGn8l4/uu9V1cKDyXB/SRsqlVNKVGcGJSrUFFYSTTooyTsYvpehytxht2UvNIbxSxFb93tltfuNG5srM8vzl5tNLqX2Os+kfAUeWChbiH3qJd93aZKzkprNg8CmgOB4QdBsUpzvCG34Fzi18+M63n3r6US9yWQdnZ22gf4WaI1pUAql0DSg+SB7uiWlA/bUiJs0gOa53txMRFKmD+I53W8vSejHnXZq1NIEq1WpTTrl0IFD9s5iv5o6kP0S5JZMrECpJ8VkpJm7yMwR1rzHVJSj8ZVZuxdrgul7K/eAqmIE46VXeaIZ3yyoBfbs1N6tbU3VvSGax13/wwvPLu82g6d7T+rgU5EqC/sbnpk9cSW63V85SuZ1abUKrwOXeQgaSCTVNx6uTIZMWundM9zUT+geIqneSb9gBqi7p7/vZHlG/Zf0UGaqjulU48omJry7CL5JDukf1oDfwEAAP//AwBQSwMEFAAGAAgAAAAhAGOOUhDNAQAAZAMAABEACAFkb2NQcm9wcy9jb3JlLnhtbCCiBAEooAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHyTTU7cMBTH95V6h8j7jO0JoKk1EyRa2HSQUAlq1Z1rP4JL4kT2G0JO0GP0CnTTC0DvhfMxmQGhSln4+f/3z+/DWR7fl0V0B86byq4InzESgVWVNjZfkavsLF6QyKO0WhaVhRVpwZPj9P27paqFqhxcuKoGhwZ8FEjWC1WvyA1iLSj16gZK6WfBYYN4XblSYghdTmupbmUOdM7YES0BpZYoaQeM64lIRqRWE7LeuKIHaEWhgBIsespnnO68CK70bx7olT1nabCtQ01juvtsrQZxct97Mxmbppk1SZ9GyJ/Tb+fry77U2NiuVwpIutRKoMEC0iXdLcPKb378BIXD9hQEQTmQWLn0RLqnP/9+R4+/TtdPD59P1z1gq3Z9v4W2qZz2gfEiChANXjlTY5jmcMOLjeAupMfzMN5rA/qkTb88/rWYg+1Jr7TuKgd3pnsaw1W7aCRdOGMRdDpn86OY8ZgdZpyLg4Vgi+8TcmsKLeknMFQKOgo9FcMEtsrX5OOn7Ix0vA4WJyzjC9F9SeC9Ot/1eACWY0H/J4YMD2N2kLGFSLjgH/aIW0DaP2uJkFeuHWpWU9S/+FCuxUuUuBnbr6o3tvb/i/QZAAD//wMAUEsDBBQABgAIAAAAIQBKFXlYlQAAAKkAAAAQAAAAeGwvY2FsY0NoYWluLnhtbDyOQQoCMRAE74J/GObuZhURkSSLCL5AHxCyowkkkyUTRH9vvHhpKBqqW0/vnOBFVWJhg9thRCD2ZY78NHi/XTdHBGmOZ5cKk8EPCU52vdLeJX8JLjJ0A4vB0NpyUkp8oOxkKAtxbx6lZtc61qeSpZKbJRC1nNRuHA8qdwFa7aEaPO8RYv+AkH6prFb/EfsFAAD//wMAUEsBAi0AFAAGAAgAAAAhAL6k44uVAQAALgYAABMAAAAAAAAAAAAAAAAAAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAtVUwI/QAAABMAgAACwAAAAAAAAAAAAAAAADOAwAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEAkgeU7AQBAAA/AwAAGgAAAAAAAAAAAAAAAADzBgAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECLQAUAAYACAAAACEAnSqCzLwCAACJBgAADwAAAAAAAAAAAAAAAAA3CQAAeGwvd29ya2Jvb2sueG1sUEsBAi0AFAAGAAgAAAAhABzxMIiOAgAAawYAABQAAAAAAAAAAAAAAAAAIAwAAHhsL3NoYXJlZFN0cmluZ3MueG1sUEsBAi0AFAAGAAgAAAAhAC8s88i+AAAAJAEAACMAAAAAAAAAAAAAAAAA4A4AAHhsL2RyYXdpbmdzL19yZWxzL2RyYXdpbmcxLnhtbC5yZWxzUEsBAi0AFAAGAAgAAAAhADkxtZHbAAAA0AEAACMAAAAAAAAAAAAAAAAA3w8AAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQxLnhtbC5yZWxzUEsBAi0AFAAGAAgAAAAhALdhvnmbBgAAjhoAABMAAAAAAAAAAAAAAAAA+xAAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECLQAUAAYACAAAACEALCjD8S0EAADLGQAADQAAAAAAAAAAAAAAAADHFwAAeGwvc3R5bGVzLnhtbFBLAQItABQABgAIAAAAIQBlggoFUAsAAGs3AAAYAAAAAAAAAAAAAAAAAB8cAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECLQAKAAAAAAAAACEA7G7fvAMoAAADKAAAEwAAAAAAAAAAAAAAAAClJwAAeGwvbWVkaWEvaW1hZ2UxLnBuZ1BLAQItABQABgAIAAAAIQANr+kdjgIAAHcFAAAYAAAAAAAAAAAAAAAAANlPAAB4bC9kcmF3aW5ncy9kcmF3aW5nMS54bWxQSwECLQAUAAYACAAAACEAm1swy60BAABOAwAAEAAAAAAAAAAAAAAAAACdUgAAZG9jUHJvcHMvYXBwLnhtbFBLAQItABQABgAIAAAAIQC5bXKbTwQAAAgUAAAnAAAAAAAAAAAAAAAAAIBVAAB4bC9wcmludGVyU2V0dGluZ3MvcHJpbnRlclNldHRpbmdzMS5iaW5QSwECLQAUAAYACAAAACEAY45SEM0BAABkAwAAEQAAAAAAAAAAAAAAAAAUWgAAZG9jUHJvcHMvY29yZS54bWxQSwECLQAUAAYACAAAACEAShV5WJUAAACpAAAAEAAAAAAAAAAAAAAAAAAYXQAAeGwvY2FsY0NoYWluLnhtbFBLBQYAAAAAEAAQADwEAADbXQAAAAA=';
+    const XLSX_TEMPLATE_SHEET_XML_BASE64 = 'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHdvcmtzaGVldCB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIiB4bWxuczptYz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL21hcmt1cC1jb21wYXRpYmlsaXR5LzIwMDYiIG1jOklnbm9yYWJsZT0ieDE0YWMiIHhtbG5zOngxNGFjPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS9zcHJlYWRzaGVldG1sLzIwMDkvOS9hYyI+PHNoZWV0UHI+PHBhZ2VTZXRVcFByIGZpdFRvUGFnZT0iMSIvPjwvc2hlZXRQcj48ZGltZW5zaW9uIHJlZj0iQTE6UDQxIi8+PHNoZWV0Vmlld3M+PHNoZWV0VmlldyB0YWJTZWxlY3RlZD0iMSIgdG9wTGVmdENlbGw9IkE3IiB6b29tU2NhbGU9IjU1IiB6b29tU2NhbGVOb3JtYWw9IjU1IiB6b29tU2NhbGVTaGVldExheW91dFZpZXc9IjU1IiB3b3JrYm9va1ZpZXdJZD0iMCI+PHNlbGVjdGlvbiBhY3RpdmVDZWxsPSJPMjEiIHNxcmVmPSJPMjEiLz48L3NoZWV0Vmlldz48L3NoZWV0Vmlld3M+PHNoZWV0Rm9ybWF0UHIgZGVmYXVsdFJvd0hlaWdodD0iMTUuNzUiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSIvPjxjb2xzPjxjb2wgbWluPSIxIiBtYXg9IjEiIHdpZHRoPSIxOC44NTU0Njg3NSIgc3R5bGU9IjIiIGN1c3RvbVdpZHRoPSIxIi8+PGNvbCBtaW49IjIiIG1heD0iMiIgd2lkdGg9IjI1LjcxMDkzNzUiIHN0eWxlPSIyIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSIzIiBtYXg9IjMiIHdpZHRoPSIxLjQyNTc4MTI1IiBzdHlsZT0iMiIgY3VzdG9tV2lkdGg9IjEiLz48Y29sIG1pbj0iNCIgbWF4PSI1IiB3aWR0aD0iMjIuNzEwOTM3NSIgc3R5bGU9IjIiIGN1c3RvbVdpZHRoPSIxIi8+PGNvbCBtaW49IjYiIG1heD0iNiIgd2lkdGg9IjEuNDI1NzgxMjUiIHN0eWxlPSIyIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSI3IiBtYXg9IjciIHdpZHRoPSIyNi44NTU0Njg3NSIgc3R5bGU9IjE4IiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSI4IiBtYXg9IjgiIHdpZHRoPSIyNy44NTU0Njg3NSIgc3R5bGU9IjQiIGN1c3RvbVdpZHRoPSIxIi8+PGNvbCBtaW49IjkiIG1heD0iOSIgd2lkdGg9IjIyLjcxMDkzNzUiIHN0eWxlPSIxIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSIxMCIgbWF4PSIxNjM4NCIgd2lkdGg9IjkuMTQwNjI1IiBzdHlsZT0iMSIvPjwvY29scz48c2hlZXREYXRhPjxyb3cgcj0iMSIgc3BhbnM9IjE6OSIgaHQ9IjYwLjc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTEiIHM9IjIzIi8+PGMgcj0iQjEiIHM9IjI0IiB0PSJzIj48dj4wPC92PjwvYz48YyByPSJDMSIgcz0iMjQiLz48YyByPSJEMSIgcz0iMjQiLz48YyByPSJFMSIgcz0iMjQiLz48YyByPSJGMSIgcz0iMjQiLz48YyByPSJHMSIgcz0iMjQiLz48YyByPSJIMSIgcz0iMjQiLz48YyByPSJJMSIgcz0iMjQiLz48L3Jvdz48cm93IHI9IjIiIHNwYW5zPSIxOjkiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTIiIHM9IjIzIi8+PGMgcj0iQjIiIHM9IjIzIiB0PSJzIj48dj4xPC92PjwvYz48YyByPSJDMiIgcz0iMjMiLz48YyByPSJEMiIgcz0iMjMiLz48YyByPSJFMiIgcz0iMTIiLz48YyByPSJGMiIgcz0iMTIiLz48YyByPSJHMiIgcz0iMTkiLz48YyByPSJIMiIgcz0iMTIiIHQ9InMiPjx2PjI8L3Y+PC9jPjxjIHI9IkkyIiBzPSIxMiIgdD0icyI+PHY+Mzwvdj48L2M+PC9yb3c+PHJvdyByPSIzIiBzcGFucz0iMTo5IiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEzIiBzPSIyNSIvPjxjIHI9IkIzIiBzPSIyNiIvPjxjIHI9IkMzIiBzPSIyNiIvPjxjIHI9IkQzIiBzPSIyNiIvPjxjIHI9IkUzIiBzPSIyNiIvPjxjIHI9IkYzIiBzPSIyNiIvPjxjIHI9IkczIiBzPSIyNiIvPjxjIHI9IkgzIiBzPSIyNiIvPjxjIHI9IkkzIiBzPSIyNiIvPjwvcm93Pjxyb3cgcj0iNCIgc3BhbnM9IjE6OSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBNCIgcz0iMjIiIHQ9ImUiPjxmPkE0OkkzMUFZOkVLxLBNPC9mPjx2PiNOQU1FPzwvdj48L2M+PGMgcj0iQjQiIHM9IjIyIi8+PGMgcj0iQzQiIHM9IjExIi8+PGMgcj0iRDQiIHM9IjIyIiB0PSJzIj48dj40PC92PjwvYz48YyByPSJFNCIgcz0iMjIiLz48YyByPSJGNCIgcz0iNiIvPjxjIHI9Ikc0IiBzPSI2Ii8+PGMgcj0iSDQiIHM9IjIyIiB0PSJzIj48dj41PC92PjwvYz48YyByPSJJNCIgcz0iMjIiLz48L3Jvdz48cm93IHI9IjUiIHNwYW5zPSIxOjkiIGh0PSIzMS41IiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkE1IiBzPSIxMiIvPjxjIHI9IkI1IiBzPSIxMSIgdD0icyI+PHY+Njwvdj48L2M+PGMgcj0iQzUiIHM9IjExIi8+PGMgcj0iRDUiIHM9IjMiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9IkU1IiBzPSIzIiB0PSJzIj48dj4yMjwvdj48L2M+PGMgcj0iRjUiIHM9IjMiLz48YyByPSJHNSIgcz0iMyIgdD0icyI+PHY+Nzwvdj48L2M+PGMgcj0iSDUiIHM9IjMiIHQ9InMiPjx2Pjg8L3Y+PC9jPjxjIHI9Ikk1IiBzPSIzIiB0PSJzIj48dj4xNzwvdj48L2M+PC9yb3c+PHJvdyByPSI2IiBzcGFucz0iMTo5IiBodD0iNDAuNSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkE2IiBzPSI1Ij48dj40NjE0Mzwvdj48L2M+PGMgcj0iQjYiIHM9IjEyIiB0PSJzIj48dj4xNjwvdj48L2M+PGMgcj0iQzYiIHM9IjEyIi8+PGMgcj0iRDYiIHM9IjciLz48YyByPSJFNiIgcz0iNyIvPjxjIHI9IkY2IiBzPSIxMiIvPjxjIHI9Ikc2IiBzPSIxOSIvPjxjIHI9Ikg2IiBzPSI3Ii8+PGMgcj0iSTYiIHM9IjciLz48L3Jvdz48cm93IHI9IjciIHNwYW5zPSIxOjkiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkE3IiBzPSI1Ij48dj40NjE0NDwvdj48L2M+PGMgcj0iQjciIHM9IjE2IiB0PSJzIj48dj45PC92PjwvYz48YyByPSJDNyIgcz0iMTIiLz48YyByPSJENyIgcz0iNyIvPjxjIHI9IkU3IiBzPSI3Ii8+PGMgcj0iRjciIHM9IjEyIi8+PGMgcj0iRzciIHM9IjE5Ii8+PGMgcj0iSDciIHM9IjciLz48YyByPSJJNyIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iOCIgc3BhbnM9IjE6OSIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTgiIHM9IjUiPjx2PjQ2MTQ1PC92PjwvYz48YyByPSJCOCIgcz0iMTkiIHQ9InMiPjx2PjEwPC92PjwvYz48YyByPSJDOCIgcz0iMTIiLz48YyByPSJEOCIgcz0iNyIvPjxjIHI9IkU4IiBzPSI3Ii8+PGMgcj0iRjgiIHM9IjEyIi8+PGMgcj0iRzgiIHM9IjE5Ii8+PGMgcj0iSDgiIHM9IjciLz48YyByPSJJOCIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjkiIHNwYW5zPSIxOjkiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkE5IiBzPSI1Ij48dj40NjE0Njwvdj48L2M+PGMgcj0iQjkiIHM9IjE5IiB0PSJzIj48dj4xMTwvdj48L2M+PGMgcj0iQzkiIHM9IjEyIi8+PGMgcj0iRDkiIHM9IjciIHQ9InMiPjx2PjI4PC92PjwvYz48YyByPSJFOSIgcz0iNyIgdD0icyI+PHY+Mjk8L3Y+PC9jPjxjIHI9IkY5IiBzPSIxOSIvPjxjIHI9Ikc5IiBzPSIxOSIgdD0icyI+PHY+MTg8L3Y+PC9jPjxjIHI9Ikg5IiBzPSI3IiB0PSJzIj48dj4yNzwvdj48L2M+PGMgcj0iSTkiIHM9IjciIHQ9InMiPjx2PjMwPC92PjwvYz48L3Jvdz48cm93IHI9IjEwIiBzcGFucz0iMTo5IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMTAiIHM9IjUiPjx2PjQ2MTQ3PC92PjwvYz48YyByPSJCMTAiIHM9IjE5IiB0PSJzIj48dj4xMzwvdj48L2M+PGMgcj0iQzEwIiBzPSIxMiIvPjxjIHI9IkQxMCIgcz0iNyIgdD0icyI+PHY+MjY8L3Y+PC9jPjxjIHI9IkUxMCIgcz0iNyIgdD0icyI+PHY+MzE8L3Y+PC9jPjxjIHI9IkYxMCIgcz0iMTIiLz48YyByPSJHMTAiIHM9IjE5IiB0PSJzIj48dj4yNzwvdj48L2M+PGMgcj0iSDEwIiBzPSI3IiB0PSJzIj48dj4xOTwvdj48L2M+PGMgcj0iSTEwIiBzPSIxNSIgdD0icyI+PHY+MTI8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMTEiIHNwYW5zPSIxOjkiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkExMSIgcz0iNSI+PHY+NDYxNDg8L3Y+PC9jPjxjIHI9IkIxMSIgcz0iMTkiIHQ9InMiPjx2PjE0PC92PjwvYz48YyByPSJDMTEiIHM9IjEyIi8+PGMgcj0iRDExIiBzPSI3IiB0PSJzIj48dj4zMjwvdj48L2M+PGMgcj0iRTExIiBzPSI3IiB0PSJzIj48dj4zMzwvdj48L2M+PGMgcj0iRjExIiBzPSIxMiIvPjxjIHI9IkcxMSIgcz0iMTkiIHQ9InMiPjx2PjE4PC92PjwvYz48YyByPSJIMTEiIHM9IjciIHQ9InMiPjx2PjE5PC92PjwvYz48YyByPSJJMTEiIHM9IjciIHQ9InMiPjx2PjI1PC92PjwvYz48L3Jvdz48cm93IHI9IjEyIiBzcGFucz0iMTo5IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMTIiIHM9IjUiPjx2PjQ2MTQ5PC92PjwvYz48YyByPSJCMTIiIHM9IjE5IiB0PSJzIj48dj4xNTwvdj48L2M+PGMgcj0iQzEyIiBzPSIxMiIvPjxjIHI9IkQxMiIgcz0iNyIgdD0icyI+PHY+MjQ8L3Y+PC9jPjxjIHI9IkUxMiIgcz0iNyIgdD0icyI+PHY+MzI8L3Y+PC9jPjxjIHI9IkYxMiIgcz0iMTIiLz48YyByPSJHMTIiIHM9IjE5IiB0PSJzIj48dj4xODwvdj48L2M+PGMgcj0iSDEyIiBzPSI3IiB0PSJzIj48dj4zNDwvdj48L2M+PGMgcj0iSTEyIiBzPSI3IiB0PSJzIj48dj4zMDwvdj48L2M+PC9yb3c+PHJvdyByPSIxMyIgc3BhbnM9IjE6OSIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTEzIiBzPSI1Ij48dj40NjE1MDwvdj48L2M+PGMgcj0iQjEzIiBzPSIxOSIgdD0icyI+PHY+MTY8L3Y+PC9jPjxjIHI9IkMxMyIgcz0iMTIiLz48YyByPSJEMTMiIHM9IjciIHQ9InMiPjx2PjMyPC92PjwvYz48YyByPSJFMTMiIHM9IjciIHQ9InMiPjx2PjI0PC92PjwvYz48YyByPSJGMTMiIHM9IjE2Ii8+PGMgcj0iRzEzIiBzPSIxOSIgdD0icyI+PHY+MzQ8L3Y+PC9jPjxjIHI9IkgxMyIgcz0iNyIgdD0icyI+PHY+MTg8L3Y+PC9jPjxjIHI9IkkxMyIgcz0iNyIgdD0icyI+PHY+MzA8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMTQiIHNwYW5zPSIxOjkiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkExNCIgcz0iNSI+PHY+NDYxNTE8L3Y+PC9jPjxjIHI9IkIxNCIgcz0iMTkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkMxNCIgcz0iMTIiLz48YyByPSJEMTQiIHM9IjciLz48YyByPSJFMTQiIHM9IjciLz48YyByPSJGMTQiIHM9IjE2Ii8+PGMgcj0iRzE0IiBzPSIxOSIvPjxjIHI9IkgxNCIgcz0iNyIvPjxjIHI9IkkxNCIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMTUiIHNwYW5zPSIxOjkiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkExNSIgcz0iNSI+PHY+NDYxNTI8L3Y+PC9jPjxjIHI9IkIxNSIgcz0iMTkiIHQ9InMiPjx2PjEwPC92PjwvYz48YyByPSJDMTUiIHM9IjEyIi8+PGMgcj0iRDE1IiBzPSI3Ii8+PGMgcj0iRTE1IiBzPSI3Ii8+PGMgcj0iRjE1IiBzPSIxNiIvPjxjIHI9IkcxNSIgcz0iMTkiLz48YyByPSJIMTUiIHM9IjciLz48YyByPSJJMTUiIHM9IjEzIi8+PC9yb3c+PHJvdyByPSIxNiIgc3BhbnM9IjE6OSIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTE2IiBzPSI1Ij48dj40NjE1Mzwvdj48L2M+PGMgcj0iQjE2IiBzPSIxOSIgdD0icyI+PHY+MTE8L3Y+PC9jPjxjIHI9IkMxNiIgcz0iMTIiLz48YyByPSJEMTYiIHM9IjciIHQ9InMiPjx2PjMyPC92PjwvYz48YyByPSJFMTYiIHM9IjciIHQ9InMiPjx2PjMzPC92PjwvYz48YyByPSJGMTYiIHM9IjEyIi8+PGMgcj0iRzE2IiBzPSIxOSIgdD0icyI+PHY+MTg8L3Y+PC9jPjxjIHI9IkgxNiIgcz0iNyIgdD0icyI+PHY+MzQ8L3Y+PC9jPjxjIHI9IkkxNiIgcz0iNyIgdD0icyI+PHY+MzU8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMTciIHNwYW5zPSIxOjE2IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMTciIHM9IjUiPjx2PjQ2MTU0PC92PjwvYz48YyByPSJCMTciIHM9IjE5IiB0PSJzIj48dj4xMzwvdj48L2M+PGMgcj0iQzE3IiBzPSIxMiIvPjxjIHI9IkQxNyIgcz0iNyIgdD0icyI+PHY+Mjg8L3Y+PC9jPjxjIHI9IkUxNyIgcz0iNyIgdD0icyI+PHY+Mjk8L3Y+PC9jPjxjIHI9IkYxNyIgcz0iMTIiLz48YyByPSJHMTciIHM9IjciIHQ9InMiPjx2PjM0PC92PjwvYz48YyByPSJIMTciIHM9IjE5IiB0PSJzIj48dj4xODwvdj48L2M+PGMgcj0iSTE3IiBzPSI3IiB0PSJzIj48dj4zNTwvdj48L2M+PC9yb3c+PHJvdyByPSIxOCIgc3BhbnM9IjE6MTYiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkExOCIgcz0iNSI+PHY+NDYxNTU8L3Y+PC9jPjxjIHI9IkIxOCIgcz0iMTkiIHQ9InMiPjx2PjE0PC92PjwvYz48YyByPSJDMTgiIHM9IjEyIi8+PGMgcj0iRDE4IiBzPSI3IiB0PSJzIj48dj4yMzwvdj48L2M+PGMgcj0iRTE4IiBzPSI3IiB0PSJzIj48dj4zMTwvdj48L2M+PGMgcj0iRjE4IiBzPSIxNiIvPjxjIHI9IkcxOCIgcz0iMTkiIHQ9InMiPjx2PjE4PC92PjwvYz48YyByPSJIMTgiIHM9IjciIHQ9InMiPjx2PjM0PC92PjwvYz48YyByPSJJMTgiIHM9IjciIHQ9InMiPjx2PjM1PC92PjwvYz48L3Jvdz48cm93IHI9IjE5IiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTE5IiBzPSI1Ij48dj40NjE1Njwvdj48L2M+PGMgcj0iQjE5IiBzPSIxOSIgdD0icyI+PHY+MTU8L3Y+PC9jPjxjIHI9IkMxOSIgcz0iMTIiLz48YyByPSJEMTkiIHM9IjciIHQ9InMiPjx2PjM3PC92PjwvYz48YyByPSJFMTkiIHM9IjciIHQ9InMiPjx2PjMxPC92PjwvYz48YyByPSJGMTkiIHM9IjE2Ii8+PGMgcj0iRzE5IiBzPSIxOSIgdD0icyI+PHY+MzM8L3Y+PC9jPjxjIHI9IkgxOSIgcz0iNyIgdD0icyI+PHY+MzQ8L3Y+PC9jPjxjIHI9IkkxOSIgcz0iNyIgdD0icyI+PHY+MzY8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMjAiIHNwYW5zPSIxOjE2IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMjAiIHM9IjUiPjx2PjQ2MTU3PC92PjwvYz48YyByPSJCMjAiIHM9IjE5IiB0PSJzIj48dj4xNjwvdj48L2M+PGMgcj0iQzIwIiBzPSIxMiIvPjxjIHI9IkQyMCIgcz0iNyIgdD0icyI+PHY+Mzg8L3Y+PC9jPjxjIHI9IkUyMCIgcz0iNyIgdD0icyI+PHY+Mjc8L3Y+PC9jPjxjIHI9IkYyMCIgcz0iMTYiLz48YyByPSJHMjAiIHM9IjciIHQ9InMiPjx2PjM0PC92PjwvYz48YyByPSJIMjAiIHM9IjE5IiB0PSJzIj48dj4yOTwvdj48L2M+PGMgcj0iSTIwIiBzPSI3IiB0PSJzIj48dj4zNjwvdj48L2M+PC9yb3c+PHJvdyByPSIyMSIgc3BhbnM9IjE6MTYiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEyMSIgcz0iNSI+PHY+NDYxNTg8L3Y+PC9jPjxjIHI9IkIyMSIgcz0iMTkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkMyMSIgcz0iMTIiLz48YyByPSJEMjEiIHM9IjciLz48YyByPSJFMjEiIHM9IjciLz48YyByPSJGMjEiIHM9IjE2Ii8+PGMgcj0iRzIxIiBzPSIxOSIvPjxjIHI9IkgyMSIgcz0iNyIvPjxjIHI9IkkyMSIgcz0iMTYiLz48L3Jvdz48cm93IHI9IjIyIiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTIyIiBzPSI1Ij48dj40NjE1OTwvdj48L2M+PGMgcj0iQjIyIiBzPSIxOSIgdD0icyI+PHY+MTA8L3Y+PC9jPjxjIHI9IkMyMiIgcz0iMTIiLz48YyByPSJEMjIiIHM9IjciLz48YyByPSJFMjIiIHM9IjciLz48YyByPSJGMjIiIHM9IjE2Ii8+PGMgcj0iRzIyIiBzPSIxOSIvPjxjIHI9IkgyMiIgcz0iNyIvPjxjIHI9IkkyMiIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjIzIiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTIzIiBzPSI1Ij48dj40NjE2MDwvdj48L2M+PGMgcj0iQjIzIiBzPSIxOSIgdD0icyI+PHY+MTE8L3Y+PC9jPjxjIHI9IkMyMyIgcz0iMTIiLz48YyByPSJEMjMiIHM9IjciIHQ9InMiPjx2PjM3PC92PjwvYz48YyByPSJFMjMiIHM9IjciIHQ9InMiPjx2PjI4PC92PjwvYz48YyByPSJGMjMiIHM9IjEyIi8+PGMgcj0iRzIzIiBzPSIxOSIgdD0icyI+PHY+MTg8L3Y+PC9jPjxjIHI9IkgyMyIgcz0iNyIgdD0icyI+PHY+MzQ8L3Y+PC9jPjxjIHI9IkkyMyIgcz0iNyIgdD0icyI+PHY+MzA8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMjQiIHNwYW5zPSIxOjE2IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMjQiIHM9IjUiPjx2PjQ2MTYxPC92PjwvYz48YyByPSJCMjQiIHM9IjE5IiB0PSJzIj48dj4xMzwvdj48L2M+PGMgcj0iQzI0IiBzPSIxMiIvPjxjIHI9IkQyNCIgcz0iNyIvPjxjIHI9IkUyNCIgcz0iNyIvPjxjIHI9IkYyNCIgcz0iMTIiLz48YyByPSJHMjQiIHM9IjE5Ii8+PGMgcj0iSDI0IiBzPSI3Ii8+PGMgcj0iSTI0IiBzPSIxNSIvPjwvcm93Pjxyb3cgcj0iMjUiIHNwYW5zPSIxOjE2IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMjUiIHM9IjUiPjx2PjQ2MTYyPC92PjwvYz48YyByPSJCMjUiIHM9IjE5IiB0PSJzIj48dj4xNDwvdj48L2M+PGMgcj0iQzI1IiBzPSIxMiIvPjxjIHI9IkQyNSIgcz0iNyIvPjxjIHI9IkUyNSIgcz0iNyIvPjxjIHI9IkYyNSIgcz0iMTYiLz48YyByPSJHMjUiIHM9IjE5Ii8+PGMgcj0iSDI1IiBzPSI3Ii8+PGMgcj0iSTI1IiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIyNiIgc3BhbnM9IjE6MTYiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEyNiIgcz0iNSI+PHY+NDYxNjM8L3Y+PC9jPjxjIHI9IkIyNiIgcz0iMTkiIHQ9InMiPjx2PjE1PC92PjwvYz48YyByPSJDMjYiIHM9IjEyIi8+PGMgcj0iRDI2IiBzPSI3Ii8+PGMgcj0iRTI2IiBzPSI3Ii8+PGMgcj0iRjI2IiBzPSIxNiIvPjxjIHI9IkcyNiIgcz0iMTkiLz48YyByPSJIMjYiIHM9IjciLz48YyByPSJJMjYiIHM9IjE0Ii8+PC9yb3c+PHJvdyByPSIyNyIgc3BhbnM9IjE6MTYiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEyNyIgcz0iNSI+PHY+NDYxNjQ8L3Y+PC9jPjxjIHI9IkIyNyIgcz0iMTkiIHQ9InMiPjx2PjE2PC92PjwvYz48YyByPSJDMjciIHM9IjEyIi8+PGMgcj0iRDI3IiBzPSI3Ii8+PGMgcj0iRTI3IiBzPSI3Ii8+PGMgcj0iRjI3IiBzPSIxNiIvPjxjIHI9IkcyNyIgcz0iMTkiLz48YyByPSJIMjciIHM9IjciLz48YyByPSJJMjciIHM9IjE2Ii8+PC9yb3c+PHJvdyByPSIyOCIgc3BhbnM9IjE6MTYiIGh0PSIzOS43NSIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEyOCIgcz0iNSI+PHY+NDYxNjU8L3Y+PC9jPjxjIHI9IkIyOCIgcz0iMTkiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkMyOCIgcz0iMTIiLz48YyByPSJEMjgiIHM9IjciLz48YyByPSJFMjgiIHM9IjciLz48YyByPSJGMjgiIHM9IjEyIi8+PGMgcj0iRzI4IiBzPSIxOSIvPjxjIHI9IkgyOCIgcz0iNyIvPjxjIHI9IkkyOCIgcz0iMTYiLz48L3Jvdz48cm93IHI9IjI5IiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTI5IiBzPSI1Ij48dj40NjE2Njwvdj48L2M+PGMgcj0iQjI5IiBzPSIxOSIgdD0icyI+PHY+MTA8L3Y+PC9jPjxjIHI9IkMyOSIgcz0iMTIiLz48YyByPSJEMjkiIHM9IjciLz48YyByPSJFMjkiIHM9IjciLz48YyByPSJGMjkiIHM9IjE2Ii8+PGMgcj0iRzI5IiBzPSIxOSIvPjxjIHI9IkgyOSIgcz0iNyIvPjxjIHI9IkkyOSIgcz0iMTYiLz48YyByPSJQMjkiIHM9IjgiLz48L3Jvdz48cm93IHI9IjMwIiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTMwIiBzPSI1Ij48dj40NjE2Nzwvdj48L2M+PGMgcj0iQjMwIiBzPSIxOSIgdD0icyI+PHY+MTE8L3Y+PC9jPjxjIHI9IkMzMCIgcz0iMTIiLz48YyByPSJEMzAiIHM9IjciLz48YyByPSJFMzAiIHM9IjciLz48YyByPSJGMzAiIHM9IjEyIi8+PGMgcj0iRzMwIiBzPSIxOSIvPjxjIHI9IkgzMCIgcz0iNyIvPjxjIHI9IkkzMCIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjMxIiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTMxIiBzPSI1Ij48dj40NjE2ODwvdj48L2M+PGMgcj0iQjMxIiBzPSIxOSIgdD0icyI+PHY+MTM8L3Y+PC9jPjxjIHI9IkMzMSIgcz0iMTIiLz48YyByPSJEMzEiIHM9IjciLz48YyByPSJFMzEiIHM9IjciLz48YyByPSJGMzEiIHM9IjEyIi8+PGMgcj0iRzMxIiBzPSIxOSIvPjxjIHI9IkgzMSIgcz0iNyIvPjxjIHI9IkkzMSIgcz0iMTUiLz48L3Jvdz48cm93IHI9IjMyIiBzcGFucz0iMToxNiIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTMyIiBzPSI1Ij48dj40NjE2OTwvdj48L2M+PGMgcj0iQjMyIiBzPSIxOSIgdD0icyI+PHY+MTQ8L3Y+PC9jPjxjIHI9IkMzMiIgcz0iMTIiLz48YyByPSJEMzIiIHM9IjciLz48YyByPSJFMzIiIHM9IjciLz48YyByPSJGMzIiIHM9IjE2Ii8+PGMgcj0iRzMyIiBzPSIxOSIvPjxjIHI9IkgzMiIgcz0iNyIvPjxjIHI9IkkzMiIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMzMiIHNwYW5zPSIxOjkiIGh0PSI0MiIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkEzMyIgcz0iNSI+PHY+NDYxNzA8L3Y+PC9jPjxjIHI9IkIzMyIgcz0iMTkiIHQ9InMiPjx2PjE1PC92PjwvYz48YyByPSJDMzMiIHM9IjEyIi8+PGMgcj0iRDMzIiBzPSI3Ii8+PGMgcj0iRTMzIiBzPSI3Ii8+PGMgcj0iRjMzIiBzPSIxNiIvPjxjIHI9IkczMyIgcz0iMTkiLz48YyByPSJIMzMiIHM9IjciLz48YyByPSJJMzMiIHM9IjE2Ii8+PC9yb3c+PHJvdyByPSIzNCIgc3BhbnM9IjE6OSIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTM0IiBzPSI1Ij48dj40NjE3MTwvdj48L2M+PGMgcj0iQjM0IiBzPSIxOSIgdD0icyI+PHY+MTY8L3Y+PC9jPjxjIHI9IkMzNCIgcz0iMTIiLz48YyByPSJEMzQiIHM9IjciLz48YyByPSJFMzQiIHM9IjciLz48YyByPSJGMzQiIHM9IjE2Ii8+PGMgcj0iRzM0IiBzPSIxOSIvPjxjIHI9IkgzNCIgcz0iNyIvPjxjIHI9IkkzNCIgcz0iMTYiLz48L3Jvdz48cm93IHI9IjM1IiBzcGFucz0iMTo5IiBodD0iMzkuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMzUiIHM9IjUiPjx2PjQ2MTcyPC92PjwvYz48YyByPSJCMzUiIHM9IjE5IiB0PSJzIj48dj45PC92PjwvYz48YyByPSJDMzUiIHM9IjEyIi8+PGMgcj0iRDM1IiBzPSI3Ii8+PGMgcj0iRTM1IiBzPSI3Ii8+PGMgcj0iRjM1IiBzPSIxNiIvPjxjIHI9IkczNSIgcz0iMTkiLz48YyByPSJIMzUiIHM9IjciLz48YyByPSJJMzUiIHM9IjE3Ii8+PC9yb3c+PHJvdyByPSIzNiIgc3BhbnM9IjE6OSIgaHQ9IjM5Ljc1IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTM2IiBzPSI1Ij48dj40NjE3Mzwvdj48L2M+PGMgcj0iQjM2IiBzPSIxOSIgdD0icyI+PHY+MTA8L3Y+PC9jPjxjIHI9IkMzNiIgcz0iMTIiLz48YyByPSJEMzYiIHM9IjciLz48YyByPSJFMzYiIHM9IjciLz48YyByPSJGMzYiIHM9IjEyIi8+PGMgcj0iRzM2IiBzPSIxOSIvPjxjIHI9IkgzNiIgcz0iNyIvPjxjIHI9IkkzNiIgcz0iMTMiLz48L3Jvdz48cm93IHI9IjM3IiBzcGFucz0iMTo5IiBodD0iMTUuNzUiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMzciIHM9IjIwIiB0PSJzIj48dj4yMTwvdj48L2M+PGMgcj0iQjM3IiBzPSIyMSIvPjxjIHI9IkMzNyIgcz0iMjEiLz48YyByPSJEMzciIHM9IjIxIi8+PGMgcj0iRTM3IiBzPSI5Ii8+PGMgcj0iRjM3IiBzPSIyMCIgdD0icyI+PHY+MjA8L3Y+PC9jPjxjIHI9IkczNyIgcz0iMjAiLz48YyByPSJIMzciIHM9IjIxIi8+PGMgcj0iSTM3IiBzPSIxMCIvPjwvcm93Pjxyb3cgcj0iMzgiIHNwYW5zPSIxOjkiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTM4IiBzPSIyMSIvPjxjIHI9IkIzOCIgcz0iMjEiLz48YyByPSJDMzgiIHM9IjIxIi8+PGMgcj0iRDM4IiBzPSIyMSIvPjxjIHI9IkUzOCIgcz0iMTAiLz48YyByPSJGMzgiIHM9IjIxIi8+PGMgcj0iRzM4IiBzPSIyMSIvPjxjIHI9IkgzOCIgcz0iMjEiLz48YyByPSJJMzgiIHM9IjEwIi8+PC9yb3c+PHJvdyByPSIzOSIgc3BhbnM9IjE6OSIgeDE0YWM6ZHlEZXNjZW50PSIwLjI1Ij48YyByPSJBMzkiIHM9IjIxIi8+PGMgcj0iQjM5IiBzPSIyMSIvPjxjIHI9IkMzOSIgcz0iMjEiLz48YyByPSJEMzkiIHM9IjIxIi8+PGMgcj0iRTM5IiBzPSIxMCIvPjxjIHI9IkYzOSIgcz0iMjEiLz48YyByPSJHMzkiIHM9IjIxIi8+PGMgcj0iSDM5IiBzPSIyMSIvPjxjIHI9IkkzOSIgcz0iMTAiLz48L3Jvdz48cm93IHI9IjQwIiBzcGFucz0iMTo5IiB4MTRhYzpkeURlc2NlbnQ9IjAuMjUiPjxjIHI9IkE0MCIgcz0iMjEiLz48YyByPSJCNDAiIHM9IjIxIi8+PGMgcj0iQzQwIiBzPSIyMSIvPjxjIHI9IkQ0MCIgcz0iMjEiLz48YyByPSJFNDAiIHM9IjEwIi8+PGMgcj0iRjQwIiBzPSIyMSIvPjxjIHI9Ikc0MCIgcz0iMjEiLz48YyByPSJINDAiIHM9IjIxIi8+PGMgcj0iSTQwIiBzPSIxMCIvPjwvcm93Pjxyb3cgcj0iNDEiIHNwYW5zPSIxOjkiIHgxNGFjOmR5RGVzY2VudD0iMC4yNSI+PGMgcj0iQTQxIiBzPSIyMSIvPjxjIHI9IkI0MSIgcz0iMjEiLz48YyByPSJDNDEiIHM9IjIxIi8+PGMgcj0iRDQxIiBzPSIyMSIvPjxjIHI9IkU0MSIgcz0iMTAiLz48YyByPSJGNDEiIHM9IjIxIi8+PGMgcj0iRzQxIiBzPSIyMSIvPjxjIHI9Ikg0MSIgcz0iMjEiLz48YyByPSJJNDEiIHM9IjEwIi8+PC9yb3c+PC9zaGVldERhdGE+PHNvcnRTdGF0ZSByZWY9IkI3OkIzNiI+PHNvcnRDb25kaXRpb24gc29ydEJ5PSJjZWxsQ29sb3IiIHJlZj0iQjYiIGR4ZklkPSIwIi8+PC9zb3J0U3RhdGU+PG1lcmdlQ2VsbHMgY291bnQ9IjkiPjxtZXJnZUNlbGwgcmVmPSJBMzc6RDQxIi8+PG1lcmdlQ2VsbCByZWY9IkE0OkI0Ii8+PG1lcmdlQ2VsbCByZWY9IkExOkEyIi8+PG1lcmdlQ2VsbCByZWY9IkQ0OkU0Ii8+PG1lcmdlQ2VsbCByZWY9Ikg0Okk0Ii8+PG1lcmdlQ2VsbCByZWY9IkIxOkkxIi8+PG1lcmdlQ2VsbCByZWY9IkIyOkQyIi8+PG1lcmdlQ2VsbCByZWY9IkEzOkkzIi8+PG1lcmdlQ2VsbCByZWY9IkYzNzpINDEiLz48L21lcmdlQ2VsbHM+PHBhZ2VNYXJnaW5zIGxlZnQ9IjAuNzA4NjYxNDE3MzIyODM0NzIiIHJpZ2h0PSIwLjcwODY2MTQxNzMyMjgzNDcyIiB0b3A9IjAuNzQ4MDMxNDk2MDYyOTkyMTMiIGJvdHRvbT0iMC43NDgwMzE0OTYwNjI5OTIxMyIgaGVhZGVyPSIwLjMxNDk2MDYyOTkyMTI1OTg0IiBmb290ZXI9IjAuMzE0OTYwNjI5OTIxMjU5ODQiLz48cGFnZVNldHVwIHBhcGVyU2l6ZT0iOSIgc2NhbGU9IjUyIiBvcmllbnRhdGlvbj0icG9ydHJhaXQiIHI6aWQ9InJJZDEiLz48ZHJhd2luZyByOmlkPSJySWQyIi8+PC93b3Jrc2hlZXQ+';
+
+    function base64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+      }
+      return bytes;
+    }
+
+    function utf8Bytes(text) {
+      return new TextEncoder().encode(text);
+    }
+
+    function utf8Text(bytes) {
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function xmlEscape(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&apos;');
+    }
+
+    function regexpEscape(value) {
+      return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function excelSerialFromIso(iso) {
+      const [year, month, day] = iso.split('-').map(Number);
+      const utc = Date.UTC(year, month - 1, day);
+      const excelEpoch = Date.UTC(1899, 11, 30);
+      return Math.round((utc - excelEpoch) / 86400000);
+    }
+
+    function excelMonthLabel(monthKey) {
+      const { year, month } = parseMonth(monthKey);
+      const monthName = new Date(year, month - 1, 1)
+        .toLocaleDateString('tr-TR', { month: 'long' })
+        .toLocaleUpperCase('tr-TR');
+      return `AY: ${monthName} ${year}`;
+    }
+
+    function excelWeekdayLabel(iso) {
+      return DAY_NAMES[fromIso(iso).getDay()].toLocaleUpperCase('tr-TR');
+    }
+
+    function cellStyleAttribute(xml, ref) {
+      const pattern = new RegExp(`(?:<c\\s+[^>]*r="${regexpEscape(ref)}"[^>]*\\/\\>|<c\\s+[^>]*r="${regexpEscape(ref)}"[^>]*>[\\s\\S]*?<\\/c>)`);
+      const match = xml.match(pattern);
+      if (!match) return '';
+      const style = match[0].match(/\ss="([^"]+)"/);
+      return style ? ` s="${style[1]}"` : '';
+    }
+
+    function replaceCellXml(xml, ref, replacement) {
+      const pattern = new RegExp(`(?:<c\\s+[^>]*r="${regexpEscape(ref)}"[^>]*\\/\\>|<c\\s+[^>]*r="${regexpEscape(ref)}"[^>]*>[\\s\\S]*?<\\/c>)`);
+      if (!pattern.test(xml)) {
+        throw new Error(`Excel şablonunda ${ref} hücresi bulunamadı.`);
+      }
+      return xml.replace(pattern, replacement);
+    }
+
+    function excelInlineText(value) {
+      // Excel hücresi içinde birden fazla personel adı varsa,
+      // satır sonunu OOXML'in açıkça tanıdığı &#10; biçiminde yazarız.
+      // Böylece isimler yapışmaz; aynı hücre içinde alt alta görünür.
+      return xmlEscape(String(value ?? '')).replace(/\r\n|\r|\n/g, '&#10;');
+    }
+
+    function buildInlineStringCell(ref, styleAttr, text) {
+      const value = String(text ?? '');
+      if (!value) return `<c r="${ref}"${styleAttr}/>`;
+      return `<c r="${ref}"${styleAttr} t="inlineStr"><is><t xml:space="preserve">${excelInlineText(value)}</t></is></c>`;
+    }
+
+    function buildNumberCell(ref, styleAttr, value) {
+      if (value === '' || value === null || value === undefined) return `<c r="${ref}"${styleAttr}/>`;
+      return `<c r="${ref}"${styleAttr}><v>${Number(value)}</v></c>`;
+    }
+
+    function excelTextForStaffIds(staffIds) {
+      return (staffIds || [])
+        .map(staffId => getStaff(staffId)?.name || '')
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    function excelAssignmentsForDate(iso) {
+      const assignments = getAssignments(iso);
+      const bdz = assignments.bdzDay || [];
+      const esyDay = assignments.esyDay || [];
+      const esyNight = assignments.esyNight || [];
+
+      return {
+        D: excelTextForStaffIds(bdz.slice(0, 2)),
+        E: excelTextForStaffIds(bdz.slice(2)),
+        G: excelTextForStaffIds(esyDay.slice(0, 1)),
+        H: excelTextForStaffIds(esyDay.slice(1)),
+        I: excelTextForStaffIds(esyNight)
+      };
+    }
+
+    function buildExportSheetXml() {
+      let xml = utf8Text(base64ToBytes(XLSX_TEMPLATE_SHEET_XML_BASE64));
+
+      const monthStyle = cellStyleAttribute(xml, 'A4');
+      xml = replaceCellXml(xml, 'A4', buildInlineStringCell('A4', monthStyle, excelMonthLabel(state.currentMonth)));
+
+      const monthDates = getMonthDates(state.currentMonth);
+      const dateByDay = new Map(monthDates.map(iso => [Number(iso.slice(-2)), iso]));
+
+      for (let day = 1; day <= 31; day += 1) {
+        const row = day + 5;
+        const iso = dateByDay.get(day) || null;
+
+        const aRef = `A${row}`;
+        const bRef = `B${row}`;
+        const aStyle = cellStyleAttribute(xml, aRef);
+        const bStyle = cellStyleAttribute(xml, bRef);
+
+        xml = replaceCellXml(xml, aRef, iso
+          ? buildNumberCell(aRef, aStyle, excelSerialFromIso(iso))
+          : buildNumberCell(aRef, aStyle, '')
+        );
+
+        xml = replaceCellXml(xml, bRef, iso
+          ? buildInlineStringCell(bRef, bStyle, excelWeekdayLabel(iso))
+          : buildInlineStringCell(bRef, bStyle, '')
+        );
+
+        const assignmentText = iso ? excelAssignmentsForDate(iso) : { D: '', E: '', G: '', H: '', I: '' };
+        ['D', 'E', 'G', 'H', 'I'].forEach(column => {
+          const ref = `${column}${row}`;
+          const style = cellStyleAttribute(xml, ref);
+          xml = replaceCellXml(xml, ref, buildInlineStringCell(ref, style, assignmentText[column] || ''));
+        });
+      }
+
+      return xml;
+    }
+
+    function readUInt16LE(bytes, offset) {
+      return bytes[offset] | (bytes[offset + 1] << 8);
+    }
+
+    function readUInt32LE(bytes, offset) {
+      return (
+        (bytes[offset]) |
+        (bytes[offset + 1] << 8) |
+        (bytes[offset + 2] << 16) |
+        (bytes[offset + 3] << 24)
+      ) >>> 0;
+    }
+
+    function writeUInt16LE(target, offset, value) {
+      target[offset] = value & 0xff;
+      target[offset + 1] = (value >>> 8) & 0xff;
+    }
+
+    function writeUInt32LE(target, offset, value) {
+      target[offset] = value & 0xff;
+      target[offset + 1] = (value >>> 8) & 0xff;
+      target[offset + 2] = (value >>> 16) & 0xff;
+      target[offset + 3] = (value >>> 24) & 0xff;
+    }
+
+    function findEndOfCentralDirectory(bytes) {
+      const signature = 0x06054b50;
+      const minimum = Math.max(0, bytes.length - 65557);
+      for (let offset = bytes.length - 22; offset >= minimum; offset -= 1) {
+        if (readUInt32LE(bytes, offset) === signature) return offset;
+      }
+      throw new Error('Excel şablonunun ZIP dizini okunamadı.');
+    }
+
+    function parseZipEntries(bytes) {
+      const eocd = findEndOfCentralDirectory(bytes);
+      const entryCount = readUInt16LE(bytes, eocd + 10);
+      const centralDirOffset = readUInt32LE(bytes, eocd + 16);
+      let pointer = centralDirOffset;
+      const entries = [];
+
+      for (let index = 0; index < entryCount; index += 1) {
+        if (readUInt32LE(bytes, pointer) !== 0x02014b50) {
+          throw new Error('Excel şablonunun merkezi ZIP kaydı okunamadı.');
+        }
+
+        const nameLength = readUInt16LE(bytes, pointer + 28);
+        const extraLength = readUInt16LE(bytes, pointer + 30);
+        const commentLength = readUInt16LE(bytes, pointer + 32);
+        const recordLength = 46 + nameLength + extraLength + commentLength;
+        const nameBytes = bytes.slice(pointer + 46, pointer + 46 + nameLength);
+        const name = utf8Text(nameBytes);
+        const localHeaderOffset = readUInt32LE(bytes, pointer + 42);
+
+        entries.push({
+          name,
+          nameBytes,
+          localHeaderOffset,
+          centralRecord: bytes.slice(pointer, pointer + recordLength),
+          versionMadeBy: readUInt16LE(bytes, pointer + 4),
+          versionNeeded: readUInt16LE(bytes, pointer + 6),
+          flags: readUInt16LE(bytes, pointer + 8),
+          compressionMethod: readUInt16LE(bytes, pointer + 10),
+          modTime: readUInt16LE(bytes, pointer + 12),
+          modDate: readUInt16LE(bytes, pointer + 14),
+          crc32: readUInt32LE(bytes, pointer + 16),
+          compressedSize: readUInt32LE(bytes, pointer + 20),
+          uncompressedSize: readUInt32LE(bytes, pointer + 24),
+          internalAttributes: readUInt16LE(bytes, pointer + 36),
+          externalAttributes: readUInt32LE(bytes, pointer + 38)
+        });
+
+        pointer += recordLength;
+      }
+
+      const sortedOffsets = entries
+        .map(entry => entry.localHeaderOffset)
+        .sort((a, b) => a - b);
+
+      entries.forEach(entry => {
+        const position = sortedOffsets.indexOf(entry.localHeaderOffset);
+        const end = position >= 0 && position < sortedOffsets.length - 1
+          ? sortedOffsets[position + 1]
+          : centralDirOffset;
+        entry.localBlock = bytes.slice(entry.localHeaderOffset, end);
+      });
+
+      return entries;
+    }
+
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let n = 0; n < 256; n += 1) {
+        let c = n;
+        for (let k = 0; k < 8; k += 1) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[n] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let index = 0; index < bytes.length; index += 1) {
+        crc = CRC32_TABLE[(crc ^ bytes[index]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function concatByteArrays(chunks) {
+      const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const merged = new Uint8Array(total);
+      let offset = 0;
+      chunks.forEach(chunk => {
+        merged.set(chunk, offset);
+        offset += chunk.length;
+      });
+      return merged;
+    }
+
+    function buildStoredLocalEntry(entry, fileBytes) {
+      const nameBytes = entry.nameBytes;
+      const header = new Uint8Array(30 + nameBytes.length);
+      writeUInt32LE(header, 0, 0x04034b50);
+      writeUInt16LE(header, 4, 20);
+      writeUInt16LE(header, 6, 0);
+      writeUInt16LE(header, 8, 0);
+      writeUInt16LE(header, 10, entry.modTime || 0);
+      writeUInt16LE(header, 12, entry.modDate || 0);
+      writeUInt32LE(header, 14, crc32(fileBytes));
+      writeUInt32LE(header, 18, fileBytes.length);
+      writeUInt32LE(header, 22, fileBytes.length);
+      writeUInt16LE(header, 26, nameBytes.length);
+      writeUInt16LE(header, 28, 0);
+      header.set(nameBytes, 30);
+      return concatByteArrays([header, fileBytes]);
+    }
+
+    function buildStoredCentralEntry(entry, fileBytes, localOffset) {
+      const nameBytes = entry.nameBytes;
+      const record = new Uint8Array(46 + nameBytes.length);
+      writeUInt32LE(record, 0, 0x02014b50);
+      writeUInt16LE(record, 4, entry.versionMadeBy || 20);
+      writeUInt16LE(record, 6, 20);
+      writeUInt16LE(record, 8, 0);
+      writeUInt16LE(record, 10, 0);
+      writeUInt16LE(record, 12, entry.modTime || 0);
+      writeUInt16LE(record, 14, entry.modDate || 0);
+      writeUInt32LE(record, 16, crc32(fileBytes));
+      writeUInt32LE(record, 20, fileBytes.length);
+      writeUInt32LE(record, 24, fileBytes.length);
+      writeUInt16LE(record, 28, nameBytes.length);
+      writeUInt16LE(record, 30, 0);
+      writeUInt16LE(record, 32, 0);
+      writeUInt16LE(record, 34, 0);
+      writeUInt16LE(record, 36, entry.internalAttributes || 0);
+      writeUInt32LE(record, 38, entry.externalAttributes || 0);
+      writeUInt32LE(record, 42, localOffset);
+      record.set(nameBytes, 46);
+      return record;
+    }
+
+    function patchCentralRecordOffset(record, localOffset) {
+      const patched = record.slice();
+      writeUInt32LE(patched, 42, localOffset);
+      return patched;
+    }
+
+    function buildExcelZipWithUpdatedSheet(sheetXmlText) {
+      const templateBytes = base64ToBytes(XLSX_TEMPLATE_BASE64);
+      const entries = parseZipEntries(templateBytes);
+      const sheetBytes = utf8Bytes(sheetXmlText);
+      const localChunks = [];
+      const centralChunks = [];
+      let localOffset = 0;
+
+      entries.forEach(entry => {
+        const isSheet = entry.name === 'xl/worksheets/sheet1.xml';
+        const localBlock = isSheet ? buildStoredLocalEntry(entry, sheetBytes) : entry.localBlock;
+        const centralRecord = isSheet
+          ? buildStoredCentralEntry(entry, sheetBytes, localOffset)
+          : patchCentralRecordOffset(entry.centralRecord, localOffset);
+
+        localChunks.push(localBlock);
+        centralChunks.push(centralRecord);
+        localOffset += localBlock.length;
+      });
+
+      const centralDirectory = concatByteArrays(centralChunks);
+      const endRecord = new Uint8Array(22);
+      writeUInt32LE(endRecord, 0, 0x06054b50);
+      writeUInt16LE(endRecord, 4, 0);
+      writeUInt16LE(endRecord, 6, 0);
+      writeUInt16LE(endRecord, 8, entries.length);
+      writeUInt16LE(endRecord, 10, entries.length);
+      writeUInt32LE(endRecord, 12, centralDirectory.length);
+      writeUInt32LE(endRecord, 16, localOffset);
+      writeUInt16LE(endRecord, 20, 0);
+
+      return concatByteArrays([...localChunks, centralDirectory, endRecord]);
+    }
+
+    function downloadBytesAsFile(bytes, filename, mimeType) {
+      const blob = new Blob([bytes], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function renderExcelExportSummary() {
+      const summary = document.getElementById('excelExportSummary');
+      if (!summary) return;
+      const workingDates = getMonthDates(state.currentMonth).filter(isAssignableWorkDate).length;
+      summary.innerHTML = `
+        <strong>Seçili ay:</strong> ${escapeHtml(formatMonthCaption(state.currentMonth))}<br>
+        <strong>Şablon satırı:</strong> 31 günlük resmî çalışma formu yapısı korunur.<br>
+        <strong>Aktarılacak çalışma günü:</strong> ${workingDates} gün
+      `;
+    }
+
+    function exportCurrentMonthToExcel() {
+      try {
+        const updatedSheetXml = buildExportSheetXml();
+        const xlsxBytes = buildExcelZipWithUpdatedSheet(updatedSheetXml);
+        const filename = `RONTGEN_CALISMA_FORMU_${state.currentMonth}.xlsx`;
+        downloadBytesAsFile(
+          xlsxBytes,
+          filename,
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        );
+        showToast(`${formatMonthCaption(state.currentMonth)} çalışma formu Excel olarak hazırlandı.`);
+      } catch (error) {
+        console.error(error);
+        showToast(`Excel çıktısı oluşturulamadı: ${error.message}`);
+      }
+    }
+
+
+    let state;
+    state = loadState();
+    let draggedItem = null;
+    let toastTimer = null;
+
+    function clone(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function defaultMonth() {
+      const today = new Date();
+      return `${today.getFullYear()}-${pad(today.getMonth() + 1)}`;
+    }
+
+    function parseMonth(monthKey) {
+      const [year, month] = monthKey.split('-').map(Number);
+      return { year, month };
+    }
+
+    function toIso(date) {
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+
+    function fromIso(iso) {
+      const [year, month, day] = iso.split('-').map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function monthKeyFromIso(iso) {
+      return iso.slice(0, 7);
+    }
+
+    function yearFromMonthKey(monthKey) {
+      return Number(monthKey.slice(0, 4));
+    }
+
+    function activeYear() {
+      return yearFromMonthKey(state?.currentMonth || defaultMonth());
+    }
+
+    function formatDate(iso) {
+      return fromIso(iso).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatLongDate(iso) {
+      return fromIso(iso).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function formatMonthCaption(monthKey) {
+      const { year, month } = parseMonth(monthKey);
+      return new Date(year, month - 1, 1).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function getMonthDates(monthKey) {
+      const { year, month } = parseMonth(monthKey);
+      const last = new Date(year, month, 0).getDate();
+      return Array.from({ length: last }, (_, index) => toIso(new Date(year, month - 1, index + 1)));
+    }
+
+    function isWeekend(iso) {
+      const day = fromIso(iso).getDay();
+      return day === 0 || day === 6;
+    }
+
+    function rangeDates(startIso, endIso) {
+      const dates = [];
+      let cursor = fromIso(startIso);
+      const end = fromIso(endIso);
+      while (cursor <= end) {
+        dates.push(toIso(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return dates;
+    }
+
+    function ids(prefix = 'evt') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function normalizeLeaveBalances(rawBalances) {
+      const balances = {};
+      if (!rawBalances || typeof rawBalances !== 'object') return balances;
+      Object.entries(rawBalances).forEach(([year, values]) => {
+        balances[year] = {
+          annual: Math.max(0, Number(values?.annual) || 0),
+          sua: Math.max(0, Number(values?.sua) || 0)
+        };
+      });
+      return balances;
+    }
+
+    function normalizeMonthShape(month) {
+      return {
+        assignments: month?.assignments && typeof month.assignments === 'object' ? month.assignments : {},
+        leaveEvents: Array.isArray(month?.leaveEvents) ? month.leaveEvents : [],
+        overtimeEvents: Array.isArray(month?.overtimeEvents) ? month.overtimeEvents : []
+      };
+    }
+
+    function normalizeMonths(months) {
+      const normalized = {};
+      Object.entries(months || {}).forEach(([monthKey, month]) => {
+        normalized[monthKey] = normalizeMonthShape(month);
+      });
+      return normalized;
+    }
+
+    function normalizeStaff(staffList) {
+      const fallback = clone(DEFAULT_STAFF);
+      if (!Array.isArray(staffList) || !staffList.length) return fallback;
+      return staffList.map((person, index) => ({
+        id: person.id || `staff_${index + 1}`,
+        name: person.name || `Personel ${index + 1}`,
+        defaultUnit: UNITS[person.defaultUnit] ? person.defaultUnit : 'bdzDay',
+        priority: Number.isFinite(Number(person.priority)) ? Number(person.priority) : ((index + 1) * 10),
+        employmentType: person.employmentType === 'temporary' ? 'temporary' : 'permanent',
+        activeFrom: person.activeFrom || DEFAULT_ACTIVE_FROM,
+        activeUntil: person.activeUntil || '',
+        leaveBalances: normalizeLeaveBalances(person.leaveBalances)
+      }));
+    }
+
+    function defaultState() {
+      const month = defaultMonth();
+      const staff = normalizeStaff(clone(DEFAULT_STAFF));
+      return {
+        currentMonth: month,
+        staff,
+        calendarEvents: [],
+        months: {
+          [month]: createMonth(month, staff)
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.months && parsed.currentMonth) {
+            parsed.staff = normalizeStaff(parsed.staff);
+            parsed.calendarEvents = Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : [];
+            parsed.months = normalizeMonths(parsed.months);
+            return parsed;
+          }
+        }
+
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          const legacyRaw = localStorage.getItem(legacyKey);
+          if (!legacyRaw) continue;
+          const legacy = JSON.parse(legacyRaw);
+          if (legacy && legacy.months && legacy.currentMonth) {
+            return {
+              currentMonth: legacy.currentMonth,
+              staff: normalizeStaff(legacy.staff || clone(DEFAULT_STAFF)),
+              calendarEvents: Array.isArray(legacy.calendarEvents) ? legacy.calendarEvents : [],
+              months: normalizeMonths(legacy.months)
+            };
+          }
+        }
+      } catch (error) {
+        console.warn('Kayıt okunamadı:', error);
+      }
+      return defaultState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getStaffList() {
+      return state.staff;
+    }
+
+    function getStaff(staffId) {
+      return getStaffList().find(person => person.id === staffId) || { id: staffId, name: 'Silinmiş personel', defaultUnit: 'bdzDay', priority: 999, employmentType: 'permanent', activeFrom: DEFAULT_ACTIVE_FROM, activeUntil: '', leaveBalances: {} };
+    }
+
+    function getBaseHoliday(iso) {
+      return BASE_HOLIDAYS_2026[iso] || null;
+    }
+
+    function activeCalendarEventForDate(iso) {
+      const events = Array.isArray(state?.calendarEvents) ? state.calendarEvents : [];
+      for (let index = events.length - 1; index >= 0; index -= 1) {
+        if (events[index].appliedDates?.includes(iso)) return events[index];
+      }
+      return null;
+    }
+
+    function getHoliday(iso) {
+      const custom = activeCalendarEventForDate(iso);
+      if (custom?.type === 'work') return null;
+      if (custom?.type === 'full' || custom?.type === 'half') {
+        return { name: custom.label || CALENDAR_TYPES[custom.type].label, type: custom.type, custom: true };
+      }
+      return getBaseHoliday(iso);
+    }
+
+    function isFullHoliday(iso) {
+      return getHoliday(iso)?.type === 'full';
+    }
+
+    function isHalfHoliday(iso) {
+      return getHoliday(iso)?.type === 'half';
+    }
+
+    function isCustomWorkday(iso) {
+      return activeCalendarEventForDate(iso)?.type === 'work';
+    }
+
+    function isAssignableWorkDate(iso) {
+      return (!isWeekend(iso) || isCustomWorkday(iso)) && !isFullHoliday(iso);
+    }
+
+    function workHoursForDate(iso) {
+      if ((!isCustomWorkday(iso) && isWeekend(iso)) || isFullHoliday(iso)) return 0;
+      if (isHalfHoliday(iso)) return DAILY_HOURS / 2;
+      return DAILY_HOURS;
+    }
+
+    function parseTimeToMinutes(value) {
+      const [hour, minute] = String(value || '00:00').split(':').map(Number);
+      return (Number(hour) || 0) * 60 + (Number(minute) || 0);
+    }
+
+    function shiftSpanHours(startTime, endTime) {
+      let start = parseTimeToMinutes(startTime);
+      let end = parseTimeToMinutes(endTime);
+      if (end < start) end += 24 * 60;
+      return Math.max(0, (end - start) / 60);
+    }
+
+    function overtimeWorkedHours(event) {
+      const span = shiftSpanHours(event.startTime, event.endTime);
+      const breakHours = Math.max(0, Number(event.breakHours) || 0);
+      return Math.max(0, span - breakHours);
+    }
+
+    function overtimeExtraHours(event) {
+      return Math.max(0, overtimeWorkedHours(event) - workHoursForDate(event.date));
+    }
+
+    function monthOvertimeEvents(monthKey = state.currentMonth) {
+      const month = getMonthData(monthKey, false);
+      return Array.isArray(month.overtimeEvents) ? month.overtimeEvents : [];
+    }
+
+    function overtimeEventsForDate(iso) {
+      return monthOvertimeEvents(monthKeyFromIso(iso)).filter(event => event.date === iso);
+    }
+
+    function overtimeEventsForStaffOnDate(iso, staffId) {
+      return overtimeEventsForDate(iso).filter(event => event.staffId === staffId);
+    }
+
+    function overtimeExtraHoursForStaff(staffId, monthKey = state.currentMonth) {
+      return monthOvertimeEvents(monthKey)
+        .filter(event => event.staffId === staffId)
+        .reduce((sum, event) => sum + overtimeExtraHours(event), 0);
+    }
+
+    function monthOvertimeExtraHours() {
+      return monthOvertimeEvents()
+        .reduce((sum, event) => sum + overtimeExtraHours(event), 0);
+    }
+
+    function renderOvertimeBadge(iso, staffId) {
+      const events = overtimeEventsForStaffOnDate(iso, staffId);
+      if (!events.length) return '';
+      return events.map(event => `<span class="overtime-pill">⏳ ${escapeHtml(event.startTime)}–${escapeHtml(event.endTime)} • +${formatHours(overtimeExtraHours(event))} saat</span>`).join('');
+    }
+
+    function isStaffActiveOn(iso, person) {
+      if (!person) return false;
+      if (person.activeFrom && iso < person.activeFrom) return false;
+      if (person.activeUntil && iso > person.activeUntil) return false;
+      return true;
+    }
+
+    function workdayIndexWithinYear(iso) {
+      const year = Number(iso.slice(0, 4));
+      const dates = rangeDates(`${year}-01-01`, iso);
+      return dates.filter(date => isAssignableWorkDate(date)).length - 1;
+    }
+
+    function rotateForDate(items, iso) {
+      if (!items.length) return items;
+      const shift = ((workdayIndexWithinYear(iso) % items.length) + items.length) % items.length;
+      return items.slice(shift).concat(items.slice(0, shift));
+    }
+
+    function createDefaultAssignmentsForDate(iso, staffList = getStaffList()) {
+      if (!isAssignableWorkDate(iso)) {
+        return { bdzDay: [], esyDay: [], esyNight: [] };
+      }
+      const assignments = { bdzDay: [], esyDay: [], esyNight: [] };
+      const active = staffList.filter(person => isStaffActiveOn(iso, person));
+      const grouped = { bdzDay: [], esyDay: [], esyNight: [] };
+      active.forEach(person => {
+        const unit = UNITS[person.defaultUnit] ? person.defaultUnit : 'bdzDay';
+        grouped[unit].push(person.id);
+      });
+      assignments.bdzDay = rotateForDate(grouped.bdzDay, iso);
+      assignments.esyDay = grouped.esyDay;
+      assignments.esyNight = grouped.esyNight;
+      return assignments;
+    }
+
+    function createMonth(monthKey, staffList = getStaffList()) {
+      const dates = getMonthDates(monthKey);
+      const assignments = {};
+      dates.forEach(iso => { assignments[iso] = createDefaultAssignmentsForDate(iso, staffList); });
+      return { assignments, leaveEvents: [], overtimeEvents: [] };
+    }
+
+    function ensureMonth(monthKey) {
+      if (!state.months[monthKey]) state.months[monthKey] = createMonth(monthKey);
+      state.currentMonth = monthKey;
+      saveState();
+    }
+
+    function getCurrentMonthData() {
+      return state.months[state.currentMonth];
+    }
+
+    function getMonthData(monthKey, createIfMissing = false) {
+      if (!state.months[monthKey] && createIfMissing) state.months[monthKey] = createMonth(monthKey);
+      return state.months[monthKey] || createMonth(monthKey);
+    }
+
+    function getAssignmentsFromMonthData(monthData, iso) {
+      if (!monthData.assignments[iso]) monthData.assignments[iso] = createDefaultAssignmentsForDate(iso);
+      return monthData.assignments[iso];
+    }
+
+    function getAssignmentsAcrossYear(iso) {
+      const monthData = getMonthData(monthKeyFromIso(iso), false);
+      return getAssignmentsFromMonthData(monthData, iso);
+    }
+
+    function getAssignments(iso) {
+      const month = getMonthData(monthKeyFromIso(iso), true);
+      return getAssignmentsFromMonthData(month, iso);
+    }
+
+    function assignedUnit(iso, staffId) {
+      const assignments = getAssignments(iso);
+      return Object.keys(assignments).find(unitKey => assignments[unitKey].includes(staffId)) || null;
+    }
+
+    function removeFromAssignments(iso, staffId) {
+      const assignments = getAssignments(iso);
+      Object.keys(assignments).forEach(unitKey => {
+        assignments[unitKey] = assignments[unitKey].filter(id => id !== staffId);
+      });
+    }
+
+    function ensureUniqueAssignments(iso) {
+      const assignments = getAssignments(iso);
+      const seen = new Set();
+      Object.keys(assignments).forEach(unitKey => {
+        assignments[unitKey] = assignments[unitKey].filter(staffId => {
+          if (seen.has(staffId)) return false;
+          seen.add(staffId);
+          return true;
+        });
+      });
+    }
+
+    function activeLeaveRecordsForDate(iso) {
+      const month = getMonthData(monthKeyFromIso(iso), false);
+      return (month.leaveEvents || []).flatMap(event => {
+        if (!(event.appliedDates || []).includes(iso)) return [];
+        return [{ eventId: event.id, groupId: event.groupId || event.id, staffId: event.staffId, type: event.type, date: iso }];
+      });
+    }
+
+    function isStaffOnLeave(iso, staffId) {
+      return activeLeaveRecordsForDate(iso).some(record => record.staffId === staffId);
+    }
+
+    function isDateAlreadyInLeaveRange(staffId, type, iso) {
+      const month = getMonthData(monthKeyFromIso(iso), false);
+      return (month.leaveEvents || []).some(event => event.staffId === staffId && event.type === type && (event.appliedDates || []).includes(iso));
+    }
+
+    function unitStatus(iso, unitKey) {
+      const count = getAssignments(iso)[unitKey].length;
+      const unit = UNITS[unitKey];
+      if (!isAssignableWorkDate(iso)) return { type: 'neutral', text: 'Plan dışı gün' };
+      if (count < unit.min) return { type: 'danger', text: `Kritik açık: ${count}/${unit.min} minimum` };
+      if (count < unit.target) return { type: 'warn', text: `Minimum tamam: ${count}/${unit.target} hedef` };
+      return { type: 'ok', text: `Plan tamam: ${count}/${unit.target}` };
+    }
+
+    function dayAlert(iso) {
+      if (!isAssignableWorkDate(iso)) {
+        if (isFullHoliday(iso)) return { type: 'holiday', text: 'Tam gün tatil – görev planı kapalı.' };
+        return { type: 'weekend', text: 'Hafta sonu – görev planı kapalı.' };
+      }
+      const statuses = Object.keys(UNITS).map(unitKey => unitStatus(iso, unitKey));
+      const critical = statuses.filter(item => item.type === 'danger').length;
+      const warning = statuses.filter(item => item.type === 'warn').length;
+      if (critical) return { type: 'danger', text: `${critical} birimde kritik personel açığı var.` };
+      if (warning) return { type: 'warn', text: `${warning} birimde hedef kadro eksik; minimum korunuyor.` };
+      return { type: 'ok', text: 'Tüm birimler hedef kadroda.' };
+    }
+
+    function canSpare(iso, unitKey) {
+      return getAssignments(iso)[unitKey].length > UNITS[unitKey].min;
+    }
+
+    function findTransferCandidate(iso, targetUnit) {
+      const candidates = [];
+      const assignments = getAssignments(iso);
+      Object.keys(UNITS).forEach(sourceUnit => {
+        if (sourceUnit === targetUnit) return;
+        if (!canSpare(iso, sourceUnit)) return;
+        assignments[sourceUnit].forEach(staffId => {
+          if (isStaffOnLeave(iso, staffId)) return;
+          const person = getStaff(staffId);
+          candidates.push({ staffId, sourceUnit, score: Number(person.priority) || 999 });
+        });
+      });
+      candidates.sort((a, b) => a.score - b.score || getStaff(a.staffId).name.localeCompare(getStaff(b.staffId).name, 'tr'));
+      return candidates[0] || null;
+    }
+
+    function rebalanceDateMinimums(iso) {
+      if (!isAssignableWorkDate(iso)) return 0;
+      let moved = 0;
+      Object.keys(UNITS).forEach(targetUnit => {
+        while (getAssignments(iso)[targetUnit].length < UNITS[targetUnit].min) {
+          const candidate = findTransferCandidate(iso, targetUnit);
+          if (!candidate) break;
+          getAssignments(iso)[candidate.sourceUnit] = getAssignments(iso)[candidate.sourceUnit].filter(id => id !== candidate.staffId);
+          getAssignments(iso)[targetUnit].push(candidate.staffId);
+          ensureUniqueAssignments(iso);
+          moved += 1;
+        }
+      });
+      return moved;
+    }
+
+    function rebalanceWholeMonth() {
+      const moved = getMonthDates(state.currentMonth).reduce((sum, iso) => sum + rebalanceDateMinimums(iso), 0);
+      saveState();
+      showToast(moved ? `Ay genelinde ${moved} otomatik personel aktarımı yapıldı.` : 'Otomatik dengeleme gerektiren veya mümkün olan kritik açık bulunamadı.');
+      renderAll();
+    }
+
+    function applyLeaveRange() {
+      const staffId = document.getElementById('leaveStaff').value;
+      const type = document.getElementById('leaveType').value;
+      const start = document.getElementById('leaveStart').value;
+      const end = document.getElementById('leaveEnd').value;
+      const autoBalance = document.getElementById('autoBalanceOnLeave').checked;
+
+      if (!staffId || !type || !start || !end) {
+        showToast('Personel, izin türü ve tarih aralığı zorunlu.');
+        return;
+      }
+      if (end < start) {
+        showToast('Bitiş tarihi başlangıç tarihinden önce olamaz.');
+        return;
+      }
+
+      const selectedDates = rangeDates(start, end);
+      const selectedPerson = getStaff(staffId);
+      const appliedDates = selectedDates.filter(iso => isStaffActiveOn(iso, selectedPerson) && !isDateAlreadyInLeaveRange(staffId, type, iso));
+      const skippedDates = selectedDates.length - appliedDates.length;
+
+      if (!appliedDates.length) {
+        showToast('İşlenecek yeni izin tarihi bulunamadı. Personelin aktif çalışma aralığı dışı veya aynı izin kaydı olabilir.');
+        return;
+      }
+
+      const leaveGroupId = ids('leaveGroup');
+      const datesByMonth = appliedDates.reduce((acc, iso) => {
+        const monthKey = monthKeyFromIso(iso);
+        if (!acc[monthKey]) acc[monthKey] = [];
+        acc[monthKey].push(iso);
+        return acc;
+      }, {});
+
+      let totalMoves = 0;
+      Object.entries(datesByMonth).forEach(([monthKey, monthDates]) => {
+        const month = getMonthData(monthKey, true);
+        month.leaveEvents.push({ id: ids('leave'), groupId: leaveGroupId, staffId, type, start, end, appliedDates: monthDates });
+        monthDates.forEach(iso => {
+          if (isAssignableWorkDate(iso)) {
+            removeFromAssignments(iso, staffId);
+            ensureUniqueAssignments(iso);
+            if (autoBalance) totalMoves += rebalanceDateMinimums(iso);
+          }
+        });
+      });
+
+      saveState();
+      showToast(`${getStaff(staffId).name} için ${appliedDates.length} takvim günü ${LEAVE_TYPES[type].label} işlendi.${skippedDates ? ` ${skippedDates} tarih tekrar/aktiflik nedeniyle eklenmedi.` : ''}${totalMoves ? ` ${totalMoves} otomatik aktarım yapıldı.` : ''} İlgili ayı seçtiğinde cetvelde görünür.`);
+      renderAll();
+    }
+
+    function removeLeaveEvent(eventId) {
+      const currentMonth = getCurrentMonthData();
+      const seedEvent = (currentMonth.leaveEvents || []).find(item => item.id === eventId);
+      if (!seedEvent) return;
+      const targetGroupId = seedEvent.groupId || seedEvent.id;
+      const removedEvents = [];
+
+      Object.values(state.months).forEach(month => {
+        const retained = [];
+        (month.leaveEvents || []).forEach(event => {
+          const sameGroup = (event.groupId || event.id) === targetGroupId;
+          if (sameGroup) removedEvents.push(event);
+          else retained.push(event);
+        });
+        month.leaveEvents = retained;
+      });
+
+      removedEvents.forEach(event => {
+        (event.appliedDates || []).forEach(iso => {
+          const stillOnLeave = activeLeaveRecordsForDate(iso).some(record => record.staffId === event.staffId);
+          if (!stillOnLeave && isAssignableWorkDate(iso) && isStaffActiveOn(iso, getStaff(event.staffId)) && !assignedUnit(iso, event.staffId)) {
+            const preferred = getStaff(event.staffId).defaultUnit;
+            getAssignments(iso)[preferred].push(event.staffId);
+            ensureUniqueAssignments(iso);
+          }
+        });
+      });
+
+      saveState();
+      showToast(`${getStaff(seedEvent.staffId).name} için seçili izin aralığı tüm ilgili aylardan kaldırıldı.`);
+      renderAll();
+    }
+
+    function reorderOrMoveByDrop(payload, targetDate, targetUnit, targetIndex = null) {
+      if (!payload || payload.date !== targetDate) {
+        showToast('Sürükle-bırak yalnızca aynı gün içindeki hücrelerde çalışır.');
+        return;
+      }
+      if (!isAssignableWorkDate(targetDate)) {
+        showToast('Hafta sonu veya tam gün tatil satırında değişim yapılamaz.');
+        return;
+      }
+      if (!isStaffActiveOn(targetDate, getStaff(payload.staffId))) {
+        showToast('Bu personel seçilen tarihte aktif ekipte görünmüyor.');
+        return;
+      }
+      if (isStaffOnLeave(targetDate, payload.staffId)) {
+        showToast('İzinli personel aynı gün içinde taşınamaz.');
+        return;
+      }
+
+      const assignments = getAssignments(targetDate);
+      const sourceUnit = assignedUnit(targetDate, payload.staffId);
+      if (!sourceUnit) {
+        showToast('Personelin bu tarihte aktif görevi bulunamadı.');
+        return;
+      }
+
+      const sourceArray = assignments[sourceUnit];
+      const currentIndex = sourceArray.indexOf(payload.staffId);
+      if (currentIndex === -1) return;
+      sourceArray.splice(currentIndex, 1);
+
+      const targetArray = assignments[targetUnit];
+      let insertIndex = targetIndex === null || Number.isNaN(Number(targetIndex)) ? targetArray.length : Number(targetIndex);
+      if (sourceUnit === targetUnit && currentIndex < insertIndex) insertIndex -= 1;
+      insertIndex = Math.max(0, Math.min(insertIndex, targetArray.length));
+      targetArray.splice(insertIndex, 0, payload.staffId);
+
+      ensureUniqueAssignments(targetDate);
+      saveState();
+
+      if (sourceUnit === targetUnit) {
+        showToast(`${formatDate(targetDate)} için ${getStaff(payload.staffId).name} aynı birim içinde yeniden sıralandı.`);
+      } else {
+        showToast(`${formatDate(targetDate)} için ${getStaff(payload.staffId).name}, ${UNITS[targetUnit].name} birimine taşındı.`);
+      }
+      renderAll();
+    }
+
+    function removeAssignment(iso, staffId) {
+      if (!isAssignableWorkDate(iso)) return;
+      removeFromAssignments(iso, staffId);
+      saveState();
+      showToast(`${formatDate(iso)} için ${getStaff(staffId).name} aktif görevden çıkarıldı.`);
+      renderAll();
+    }
+
+    function resetMonth() {
+      state.months[state.currentMonth] = createMonth(state.currentMonth);
+      saveState();
+      showToast(`${formatMonthCaption(state.currentMonth)} varsayılan çalışma düzenine döndürüldü.`);
+      renderAll();
+    }
+
+    function grossMonthHours() {
+      return getMonthDates(state.currentMonth).reduce((sum, iso) => sum + workHoursForDate(iso), 0);
+    }
+
+    function grossWorkdayCount() {
+      return getMonthDates(state.currentMonth).filter(iso => workHoursForDate(iso) > 0).length;
+    }
+
+    function monthHolidayCount() {
+      return getMonthDates(state.currentMonth).filter(iso => getHoliday(iso)).length;
+    }
+
+    function monthCriticalCount() {
+      return getMonthDates(state.currentMonth).reduce((sum, iso) => {
+        if (!isAssignableWorkDate(iso)) return sum;
+        return sum + Object.keys(UNITS).filter(unitKey => unitStatus(iso, unitKey).type === 'danger').length;
+      }, 0);
+    }
+
+    function leaveRecords() {
+      return getCurrentMonthData().leaveEvents.flatMap(event => event.appliedDates.map(date => ({
+        eventId: event.id,
+        staffId: event.staffId,
+        type: event.type,
+        date,
+        hours: workHoursForDate(date)
+      })));
+    }
+
+    function leaveHoursFor(staffId, type = null) {
+      return leaveRecords()
+        .filter(record => record.staffId === staffId && (!type || record.type === type))
+        .reduce((sum, record) => sum + record.hours, 0);
+    }
+
+    function leaveDaysEquivalentFor(staffId, type = null) {
+      return leaveRecords()
+        .filter(record => record.staffId === staffId && (!type || record.type === type))
+        .length;
+    }
+
+    function totalLeaveEquivalentDays() {
+      return leaveRecords().length;
+    }
+
+    function formatNumber(value) {
+      return Number.isInteger(value) ? String(value) : value.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function formatHours(value) {
+      return Number.isInteger(value) ? `${value}` : value.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function renderMetrics() {
+      const records = leaveRecords();
+      document.getElementById('metrics').innerHTML = `
+        <article class="metric">
+          <div class="metric-label">📅 Çalışma günü</div>
+          <div class="metric-value">${formatNumber(grossWorkdayCount())}</div>
+          <div class="metric-note">Hafta sonu ve tam gün tatiller dışarıda.</div>
+        </article>
+        <article class="metric">
+          <div class="metric-label">📆 Ayın brüt çalışma saati</div>
+          <div class="metric-value">${formatHours(grossMonthHours())}</div>
+          <div class="metric-note">Yarım gün tatiller 3,5 saat sayılır.</div>
+        </article>
+        <article class="metric">
+          <div class="metric-label">🏖️ Toplam izin günü</div>
+          <div class="metric-value">${formatNumber(totalLeaveEquivalentDays())}</div>
+          <div class="metric-note">İzin aralığındaki tüm takvim günleri sayılır.</div>
+        </article>
+        <article class="metric">
+          <div class="metric-label">🕘 Mesai saati</div>
+          <div class="metric-value">${formatHours(monthOvertimeExtraHours())}</div>
+          <div class="metric-note">Seçili ay için eklenen toplam fazla mesai.</div>
+        </article>
+        <article class="metric">
+          <div class="metric-label">🚨 Kritik personel açığı</div>
+          <div class="metric-value">${monthCriticalCount()}</div>
+          <div class="metric-note">Minimum kadronun altına düşen hücre sayısı.</div>
+        </article>
+        <article class="metric">
+          <div class="metric-label">🎌 Tatil işareti</div>
+          <div class="metric-value">${monthHolidayCount()}</div>
+          <div class="metric-note">Seçili ayda tatil olarak işaretli tarih.</div>
+        </article>
+      `;
+    }
+
+    function calendarStatusHtml(iso) {
+      const holiday = getHoliday(iso);
+      const custom = activeCalendarEventForDate(iso);
+      if (isWeekend(iso)) {
+        if (holiday) return `<span class="badge badge-holiday">Tatil</span><span class="badge badge-weekend">Hafta Sonu</span><div>${escapeHtml(holiday.name)}</div>`;
+        return `<span class="badge badge-weekend">Hafta Sonu</span>`;
+      }
+      if (holiday?.type === 'full') return `<span class="badge badge-holiday">${holiday.custom ? 'Özel / İdari Tatil' : 'Resmî Tatil'}</span><div>${escapeHtml(holiday.name)}</div>`;
+      if (holiday?.type === 'half') return `<span class="badge badge-half">${holiday.custom ? 'Özel Yarım Gün' : 'Yarım Gün Resmî Tatil'}</span><div>${escapeHtml(holiday.name)}</div>`;
+      if (custom?.type === 'work') return `<span class="badge badge-work">Çalışma Günü</span><div>${escapeHtml(custom.label || 'Elle çalışma günü yapıldı')}</div>`;
+      return `<span class="badge badge-work">Çalışma Günü</span>`;
+    }
+
+    function shiftLabel(unitKey, index) {
+      const position = index + 1;
+      if (unitKey === 'bdzDay') {
+        const shift = index < 2 ? '08:00–16:00' : '09:00–17:00';
+        return `<span class="shift-label">${position}. kişi • ${shift}</span>`;
+      }
+      if (unitKey === 'esyDay') {
+        const shift = index === 0 ? '08:00–16:00' : '08:30–16:30';
+        return `<span class="shift-label">${position}. kişi • ${shift}</span>`;
+      }
+      return '';
+    }
+
+    function renderUnitCell(iso, unitKey) {
+      if (!isAssignableWorkDate(iso)) {
+        return `<div class="no-action">İşlem yok<br><span class="muted">Hafta sonu / tam gün tatil</span></div>`;
+      }
+
+      const status = unitStatus(iso, unitKey);
+      const assignments = getAssignments(iso)[unitKey];
+      const statusClass = status.type === 'danger' ? 'critical' : status.type === 'warn' ? 'warning' : '';
+      const chips = assignments.length ? assignments.map((staffId, index) => {
+        const person = getStaff(staffId);
+        return `
+          <div class="person-chip" draggable="true" data-staff="${escapeHtml(staffId)}" data-date="${iso}" data-unit="${unitKey}" data-index="${index}">
+            <div class="person-main">
+              <div class="person-name">${escapeHtml(person.name)}</div>
+              ${shiftLabel(unitKey, index)}
+              ${renderOvertimeBadge(iso, staffId)}
+            </div>
+            <button class="chip-remove print-hide" data-remove-assignment="${escapeHtml(staffId)}" data-date="${iso}" title="Bu gün görevden çıkar">×</button>
+          </div>
+        `;
+      }).join('') : `<div class="empty">Atama yok.</div>`;
+
+      return `
+        <div class="drop-zone ${statusClass}" data-drop-date="${iso}" data-drop-unit="${unitKey}">
+          <div class="zone-head"><span>${UNITS[unitKey].target} hedef / ${UNITS[unitKey].min} min.</span><span>${assignments.length} kişi</span></div>
+          <div class="chip-list">${chips}</div>
+        </div>
+      `;
+    }
+
+    function renderLeaveCell(iso) {
+      const records = activeLeaveRecordsForDate(iso);
+      if (!records.length) return `<div class="empty">İzin kaydı yok.</div>`;
+      return records.map(record => {
+        const person = getStaff(record.staffId);
+        const leave = LEAVE_TYPES[record.type];
+        return `
+          <div class="leave-chip">
+            <div>${escapeHtml(person.name)}<small><span class="badge ${leave.className}">${leave.label}</span></small></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAlertCell(iso) {
+      const alert = dayAlert(iso);
+      if (alert.type === 'danger') return `<span class="badge badge-danger">Kritik</span><div>${alert.text}</div>`;
+      if (alert.type === 'warn') return `<span class="badge badge-warn">Uyarı</span><div>${alert.text}</div>`;
+      if (alert.type === 'ok') return `<span class="badge badge-work">Uygun</span><div>${alert.text}</div>`;
+      if (alert.type === 'holiday') return `<span class="badge badge-holiday">Tatil</span><div>${alert.text}</div>`;
+      return `<span class="badge badge-weekend">Hafta Sonu</span><div>${alert.text}</div>`;
+    }
+
+    function renderSchedule() {
+      const body = document.getElementById('scheduleBody');
+      const visibleDates = getMonthDates(state.currentMonth).filter(iso => !isWeekend(iso) || isCustomWorkday(iso));
+      body.innerHTML = visibleDates.map((iso, index) => {
+        const dayIndex = fromIso(iso).getDay();
+        const rowClass = [
+          isFullHoliday(iso) ? 'row-holiday' : isHalfHoliday(iso) ? 'row-halfholiday' : isWeekend(iso) ? 'row-weekend' : '',
+          index > 0 && dayIndex === 1 ? 'week-break' : ''
+        ].filter(Boolean).join(' ');
+        const dayName = DAY_NAMES[dayIndex];
+        return `
+          <tr class="${rowClass}">
+            <td class="date-cell">${formatDate(iso)}</td>
+            <td class="day-cell">${dayName}</td>
+            <td class="status-cell">${calendarStatusHtml(iso)}</td>
+            <td class="unit-cell">${renderUnitCell(iso, 'bdzDay')}</td>
+            <td class="unit-cell">${renderUnitCell(iso, 'esyDay')}</td>
+            <td class="unit-cell">${renderUnitCell(iso, 'esyNight')}</td>
+            <td class="leave-cell">${renderLeaveCell(iso)}</td>
+            <td class="alert-cell">${renderAlertCell(iso)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function overviewPeopleBadges(staffIds) {
+      if (!staffIds?.length) return '<span class="overview-person">Atama yok</span>';
+      return staffIds.map(staffId => `<span class="overview-person">${escapeHtml(getStaff(staffId).name)}</span>`).join('');
+    }
+
+    function overviewLeaveMeta(iso) {
+      const records = activeLeaveRecordsForDate(iso);
+      if (!records.length) return '';
+      return records.map(record => `<span class="badge ${LEAVE_TYPES[record.type].className}">${escapeHtml(getStaff(record.staffId).name)} • ${LEAVE_TYPES[record.type].label}</span>`).join('');
+    }
+
+    function overviewOvertimeMeta(iso) {
+      const events = overtimeEventsForDate(iso);
+      if (!events.length) return '';
+      return events.map(event => `<span class="badge badge-half">${escapeHtml(getStaff(event.staffId).name)} • +${formatHours(overtimeExtraHours(event))} saat</span>`).join('');
+    }
+
+    function renderOverviewCalendar() {
+      const board = document.getElementById('calendarOverviewBoard');
+      if (!board) return;
+
+      const dates = getMonthDates(state.currentMonth)
+        .filter(iso => {
+          const day = fromIso(iso).getDay();
+          return day >= 1 && day <= 5;
+        });
+
+      if (!dates.length) {
+        board.innerHTML = '<div class="empty">Gösterilecek tarih bulunmuyor.</div>';
+        return;
+      }
+
+      const firstDay = fromIso(dates[0]).getDay();
+      const leadingEmpty = Math.max(0, firstDay - 1);
+      const cells = [];
+
+      for (let index = 0; index < leadingEmpty; index += 1) {
+        cells.push('<div class="overview-empty"></div>');
+      }
+
+      dates.forEach((iso, index) => {
+        const day = fromIso(iso).getDay();
+        const tone = Math.max(0, day - 1) % 5;
+        const holiday = getHoliday(iso);
+        const assignments = getAssignments(iso);
+        const leaveMeta = overviewLeaveMeta(iso);
+        const overtimeMeta = overviewOvertimeMeta(iso);
+
+        if (holiday?.type === 'full') {
+          cells.push(`
+            <article class="overview-card tone-${tone} is-holiday">
+              <div class="overview-date">
+                <strong>${formatDate(iso)}</strong>
+                <span>${DAY_NAMES[day]}</span>
+              </div>
+              <div class="overview-meta">
+                <span class="badge badge-holiday">${holiday.custom ? 'Özel / İdari Tatil' : 'Resmî Tatil'}</span>
+              </div>
+              <div class="shift-note">${escapeHtml(holiday.name)}</div>
+            </article>
+          `);
+          return;
+        }
+
+        cells.push(`
+          <article class="overview-card tone-${tone}">
+            <div class="overview-date">
+              <strong>${formatDate(iso)}</strong>
+              <span>${DAY_NAMES[day]}</span>
+            </div>
+
+            <div class="overview-block">
+              <span class="overview-label bdz">Beylikdüzü</span>
+              <div class="overview-persons">${overviewPeopleBadges(assignments.bdzDay)}</div>
+            </div>
+
+            <div class="overview-block">
+              <span class="overview-label esy">Esenyurt Gündüz</span>
+              <div class="overview-persons">${overviewPeopleBadges(assignments.esyDay)}</div>
+            </div>
+
+            <div class="overview-block">
+              <span class="overview-label night">Esenyurt Gece</span>
+              <div class="overview-persons">${overviewPeopleBadges(assignments.esyNight)}</div>
+            </div>
+
+            ${(leaveMeta || overtimeMeta) ? `<div class="overview-meta">${leaveMeta}${overtimeMeta}</div>` : ''}
+          </article>
+        `);
+      });
+
+      board.innerHTML = cells.join('');
+    }
+
+    function unitOptions(selected = null) {
+      return Object.entries(UNITS).map(([key, unit]) => `<option value="${key}" ${selected === key ? 'selected' : ''}>${unit.name}</option>`).join('');
+    }
+
+    function renderLeaveOptions() {
+      const staffOptions = getStaffList().map(person => `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)}</option>`).join('');
+      const leaveStaff = document.getElementById('leaveStaff');
+      const overtimeStaff = document.getElementById('overtimeStaff');
+      if (leaveStaff) leaveStaff.innerHTML = staffOptions;
+      if (overtimeStaff) overtimeStaff.innerHTML = staffOptions;
+
+      document.getElementById('newStaffDefaultUnit').innerHTML = unitOptions('bdzDay');
+      const dates = getMonthDates(state.currentMonth);
+      const first = dates[0];
+      const last = dates[dates.length - 1];
+      ['leaveStart', 'leaveEnd', 'calendarStart', 'calendarEnd', 'newStaffStart', 'newStaffEnd', 'overtimeDate'].forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.min = `${activeYear()}-01-01`;
+        input.max = `${activeYear()}-12-31`;
+        if (!input.value) input.value = id === 'newStaffEnd' ? '' : first;
+      });
+      document.getElementById('leaveStart').min = `${activeYear()}-01-01`;
+      document.getElementById('leaveStart').max = `${activeYear()}-12-31`;
+      document.getElementById('leaveEnd').min = `${activeYear()}-01-01`;
+      document.getElementById('leaveEnd').max = `${activeYear()}-12-31`;
+      document.getElementById('calendarStart').min = first;
+      document.getElementById('calendarStart').max = last;
+      document.getElementById('calendarEnd').min = first;
+      document.getElementById('calendarEnd').max = last;
+      const overtimeDate = document.getElementById('overtimeDate');
+      if (overtimeDate) {
+        overtimeDate.min = `${activeYear()}-01-01`;
+        overtimeDate.max = `${activeYear()}-12-31`;
+        if (!overtimeDate.value) overtimeDate.value = first;
+      }
+      if (!document.getElementById('leaveStart').value) document.getElementById('leaveStart').value = first;
+      if (!document.getElementById('leaveEnd').value) document.getElementById('leaveEnd').value = document.getElementById('leaveStart').value;
+      if (!document.getElementById('calendarStart').value.startsWith(state.currentMonth)) document.getElementById('calendarStart').value = first;
+      document.getElementById('calendarEnd').value = document.getElementById('calendarStart').value;
+      const startInput = document.getElementById('newStaffStart');
+      if (startInput && !startInput.value) startInput.value = `${activeYear()}-01-01`;
+    }
+
+    function renderLeaveEvents() {
+      const body = document.getElementById('leaveEventsBody');
+      const events = getCurrentMonthData().leaveEvents;
+      body.innerHTML = events.length ? events.map(event => `
+        <tr>
+          <td>${escapeHtml(getStaff(event.staffId).name)}</td>
+          <td><span class="badge ${LEAVE_TYPES[event.type].className}">${LEAVE_TYPES[event.type].label}</span></td>
+          <td>${formatDate(event.start)} – ${formatDate(event.end)}</td>
+          <td class="number">${event.appliedDates.length}</td>
+          <td><button class="btn btn-danger" data-remove-event="${escapeHtml(event.id)}">Aralığı kaldır</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5"><div class="empty">Görüntülenen ayda işlenmiş izin aralığı yok.</div></td></tr>`;
+    }
+
+    function renderLeaveSummary() {
+      const year = activeYear();
+      const body = document.getElementById('leaveSummaryBody');
+      const yearlyEvents = leaveEventsForYear(year);
+      body.innerHTML = getStaffList().map(person => {
+        const events = yearlyEvents
+          .filter(event => event.staffId === person.id)
+          .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+        const rangesHtml = events.length
+          ? `<div class="text-list">${events.map(event => `<span class="badge ${LEAVE_TYPES[event.type].className}">${formatDate(event.start)} – ${formatDate(event.end)} • ${LEAVE_TYPES[event.type].label}</span>`).join('')}</div>`
+          : `<div class="empty">Bu yıl izin / rapor kaydı yok.</div>`;
+        const reportDays = usedLeaveDaysForYear(person.id, year, 'report');
+        const annualDays = usedLeaveDaysForYear(person.id, year, 'annual');
+        const suaDays = usedLeaveDaysForYear(person.id, year, 'sua');
+        return `
+          <tr>
+            <td>${escapeHtml(person.name)}</td>
+            <td class="number">${formatNumber(reportDays)}</td>
+            <td class="number">${formatNumber(annualDays)}</td>
+            <td class="number">${formatNumber(suaDays)}</td>
+            <td class="number">${formatNumber(reportDays + annualDays + suaDays)}</td>
+            <td>${rangesHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderLeaveDetail() {
+      const body = document.getElementById('leaveDetailBody');
+      const year = activeYear();
+      const events = leaveEventsForYear(year)
+        .sort((a, b) => a.start.localeCompare(b.start) || getStaff(a.staffId).name.localeCompare(getStaff(b.staffId).name, 'tr'));
+      body.innerHTML = events.length ? events.map(event => {
+        const appliedDays = event.appliedDates?.length || 0;
+        const totalHours = (event.appliedDates || []).reduce((sum, date) => sum + workHoursForDate(date), 0);
+        return `
+          <tr>
+            <td>${formatDate(event.start)} – ${formatDate(event.end)}</td>
+            <td>${escapeHtml(getStaff(event.staffId).name)}</td>
+            <td><span class="badge ${LEAVE_TYPES[event.type].className}">${LEAVE_TYPES[event.type].label}</span></td>
+            <td class="number">${formatNumber(appliedDays)}</td>
+            <td class="number">${formatHours(totalHours)}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="5"><div class="empty">${year} yılı için izin aralığı kaydı bulunmuyor.</div></td></tr>`;
+    }
+
+    function expectedMonthHoursFor(person) {
+      return getMonthDates(state.currentMonth)
+        .filter(iso => isAssignableWorkDate(iso) && isStaffActiveOn(iso, person))
+        .reduce((sum, iso) => sum + workHoursForDate(iso), 0);
+    }
+
+    function expectedMonthDaysFor(person) {
+      return expectedMonthHoursFor(person) / DAILY_HOURS;
+    }
+
+    function renderHoursSummary() {
+      const body = document.getElementById('hoursSummaryBody');
+      body.innerHTML = getStaffList().map(person => {
+        const reportHours = leaveHoursFor(person.id, 'report');
+        const annualHours = leaveHoursFor(person.id, 'annual');
+        const suaHours = leaveHoursFor(person.id, 'sua');
+        const totalLeaveHours = reportHours + annualHours + suaHours;
+        const gross = expectedMonthHoursFor(person);
+        const workdays = expectedMonthDaysFor(person);
+        const netNormalHours = Math.max(0, gross - totalLeaveHours);
+        const overtimeHours = overtimeExtraHoursForStaff(person.id);
+        const totalHours = netNormalHours + overtimeHours;
+        return `
+          <tr>
+            <td>${escapeHtml(person.name)}</td>
+            <td class="number">${formatNumber(workdays)}</td>
+            <td class="number">${formatHours(gross)}</td>
+            <td class="number">${formatHours(reportHours)}</td>
+            <td class="number">${formatHours(annualHours)}</td>
+            <td class="number">${formatHours(suaHours)}</td>
+            <td class="number">${formatHours(totalLeaveHours)}</td>
+            <td class="number">${formatHours(netNormalHours)}</td>
+            <td class="number">${formatHours(overtimeHours)}</td>
+            <td class="number">${formatHours(totalHours)}</td>
+            <td class="number">${formatNumber(leaveDaysEquivalentFor(person.id))}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function getLeaveBalance(person, year = activeYear()) {
+      const balances = person?.leaveBalances || {};
+      const raw = balances[String(year)] || {};
+      return {
+        annual: Math.max(0, Number(raw.annual) || 0),
+        sua: Math.max(0, Number(raw.sua) || 0)
+      };
+    }
+
+    function usedLeaveDaysForYear(staffId, year, type) {
+      return leaveRecordsForYear(year)
+        .filter(record => record.staffId === staffId && (!type || record.type === type))
+        .length;
+    }
+
+    function renderLeaveBalanceSummary() {
+      const year = activeYear();
+      const body = document.getElementById('leaveBalanceBody');
+      if (!body) return;
+      body.innerHTML = getStaffList().map(person => {
+        const balance = getLeaveBalance(person, year);
+        const annualUsed = usedLeaveDaysForYear(person.id, year, 'annual');
+        const suaUsed = usedLeaveDaysForYear(person.id, year, 'sua');
+        const annualRemaining = balance.annual - annualUsed;
+        const suaRemaining = balance.sua - suaUsed;
+        return `
+          <tr data-balance-row="${escapeHtml(person.id)}">
+            <td>${escapeHtml(person.name)}</td>
+            <td class="number"><input type="number" min="0" step="0.5" data-balance-annual value="${balance.annual}" /></td>
+            <td class="number">${formatNumber(annualUsed)}</td>
+            <td class="number ${annualRemaining >= 0 ? 'balance-positive' : 'balance-negative'}">${formatNumber(annualRemaining)}</td>
+            <td class="number"><input type="number" min="0" step="0.5" data-balance-sua value="${balance.sua}" /></td>
+            <td class="number">${formatNumber(suaUsed)}</td>
+            <td class="number ${suaRemaining >= 0 ? 'balance-positive' : 'balance-negative'}">${formatNumber(suaRemaining)}</td>
+            <td><button class="btn btn-soft" data-update-balance="${escapeHtml(person.id)}">Bakiyeyi güncelle</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderOvertimeEvents() {
+      const body = document.getElementById('overtimeEventsBody');
+      if (!body) return;
+      const events = monthOvertimeEvents().slice().sort((a, b) => a.date.localeCompare(b.date) || getStaff(a.staffId).name.localeCompare(getStaff(b.staffId).name, 'tr'));
+      body.innerHTML = events.length ? events.map(event => `
+        <tr>
+          <td>${escapeHtml(getStaff(event.staffId).name)}</td>
+          <td>${formatDate(event.date)}</td>
+          <td>${escapeHtml(event.startTime)} – ${escapeHtml(event.endTime)}</td>
+          <td class="number">${formatHours(Number(event.breakHours) || 0)}</td>
+          <td class="number">${formatHours(overtimeWorkedHours(event))}</td>
+          <td class="number">${formatHours(overtimeExtraHours(event))}</td>
+          <td><button class="btn btn-danger" data-remove-overtime="${escapeHtml(event.id)}">Kaldır</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="7"><div class="empty">Seçili ayda fazla mesai kaydı yok.</div></td></tr>`;
+    }
+
+    function applyOvertime() {
+      const staffId = document.getElementById('overtimeStaff').value;
+      const date = document.getElementById('overtimeDate').value;
+      const startTime = document.getElementById('overtimeStart').value;
+      const endTime = document.getElementById('overtimeEnd').value;
+      const breakHours = Math.max(0, Number(document.getElementById('overtimeBreak').value) || 0);
+      const person = getStaff(staffId);
+
+      if (!staffId || !date || !startTime || !endTime) {
+        showToast('Mesai kaydı için personel, tarih ve saat aralığı zorunlu.');
+        return;
+      }
+      if (!date.startsWith(String(activeYear()))) {
+        showToast('Fazla mesai tarihi seçili yıl içinde olmalıdır.');
+        return;
+      }
+      if (!isAssignableWorkDate(date)) {
+        showToast('Fazla mesai yalnızca çalışma günü olan tarihlere eklenebilir.');
+        return;
+      }
+      if (!isStaffActiveOn(date, person)) {
+        showToast('Seçilen personel bu tarihte aktif ekipte görünmüyor.');
+        return;
+      }
+
+      const event = { id: ids('overtime'), staffId, date, startTime, endTime, breakHours };
+      const extra = overtimeExtraHours(event);
+      if (extra <= 0) {
+        showToast('Girilen saat aralığı normal günlük çalışma süresini aşmıyor. Mesai kaydı eklenmedi.');
+        return;
+      }
+
+      getMonthData(monthKeyFromIso(date), true).overtimeEvents.push(event);
+      saveState();
+      showToast(`${person.name} için ${formatDate(date)} tarihinde +${formatHours(extra)} saat fazla çalışma işlendi. İlgili ay seçildiğinde kaydı listede görünür.`);
+      renderAll();
+    }
+
+    function removeOvertimeEvent(eventId) {
+      const month = getCurrentMonthData();
+      month.overtimeEvents = month.overtimeEvents.filter(event => event.id !== eventId);
+      saveState();
+      showToast('Fazla mesai kaydı kaldırıldı.');
+      renderAll();
+    }
+
+    function updateLeaveBalance(staffId, row) {
+      const person = getStaffList().find(item => item.id === staffId);
+      if (!person || !row) return;
+      const year = String(activeYear());
+      const annual = Math.max(0, Number(row.querySelector('[data-balance-annual]').value) || 0);
+      const sua = Math.max(0, Number(row.querySelector('[data-balance-sua]').value) || 0);
+      person.leaveBalances = person.leaveBalances || {};
+      person.leaveBalances[year] = { annual, sua };
+      saveState();
+      showToast(`${person.name} için ${year} izin bakiyesi güncellendi.`);
+      renderAll();
+    }
+
+    function yearMonthKeys(year) {
+      return Array.from({ length: 12 }, (_, index) => `${year}-${pad(index + 1)}`);
+    }
+
+    function yearDates(year) {
+      return yearMonthKeys(year).flatMap(monthKey => getMonthDates(monthKey));
+    }
+
+    function leaveRecordsForYear(year) {
+      return yearMonthKeys(year).flatMap(monthKey => {
+        const month = state.months[monthKey];
+        if (!month) return [];
+        return (month.leaveEvents || []).flatMap(event => (event.appliedDates || [])
+          .filter(date => date.startsWith(String(year)))
+          .map(date => ({
+            eventId: event.id,
+            staffId: event.staffId,
+            type: event.type,
+            date,
+            hours: workHoursForDate(date)
+          })));
+      });
+    }
+
+    function leaveEventsForYear(year) {
+      const grouped = new Map();
+      yearMonthKeys(year).forEach(monthKey => {
+        const month = state.months[monthKey];
+        if (!month) return;
+        (month.leaveEvents || []).forEach(event => {
+          const inYearDates = (event.appliedDates || []).filter(date => date.startsWith(String(year)));
+          if (!inYearDates.length) return;
+          const key = event.groupId || event.id;
+          if (!grouped.has(key)) {
+            grouped.set(key, { ...event, appliedDates: [] });
+          }
+          grouped.get(key).appliedDates.push(...inYearDates);
+        });
+      });
+      return [...grouped.values()].map(event => ({
+        ...event,
+        appliedDates: [...new Set(event.appliedDates)].sort()
+      }));
+    }
+
+    function yearLeaveHoursFor(staffId, year, type = null) {
+      return leaveRecordsForYear(year)
+        .filter(record => record.staffId === staffId && (!type || record.type === type))
+        .reduce((sum, record) => sum + record.hours, 0);
+    }
+
+    function overtimeEventsForYear(year) {
+      return yearMonthKeys(year).flatMap(monthKey => {
+        const month = state.months[monthKey];
+        if (!month) return [];
+        return (month.overtimeEvents || []).filter(event => event.date?.startsWith(String(year)));
+      });
+    }
+
+    function yearOvertimeHoursFor(staffId, year) {
+      return overtimeEventsForYear(year)
+        .filter(event => event.staffId === staffId)
+        .reduce((sum, event) => sum + overtimeExtraHours(event), 0);
+    }
+
+    function plannedYearHoursFor(person, year) {
+      return yearDates(year)
+        .filter(iso => isAssignableWorkDate(iso) && isStaffActiveOn(iso, person))
+        .reduce((sum, iso) => sum + workHoursForDate(iso), 0);
+    }
+
+    function formatActiveWindow(person, year) {
+      const yearStart = `${year}-01-01`;
+      const yearEnd = `${year}-12-31`;
+      const start = person.activeFrom && person.activeFrom > yearStart ? person.activeFrom : yearStart;
+      const end = person.activeUntil && person.activeUntil < yearEnd ? person.activeUntil : yearEnd;
+      if (end < start) return '<span class="active-window">Bu yıl aktif değil</span>';
+      return `<span class="active-window">${formatDate(start)} – ${formatDate(end)}</span>`;
+    }
+
+    function renderYearSummary() {
+      const year = activeYear();
+      const caption = document.getElementById('yearSummaryCaption');
+      if (caption) caption.innerHTML = `<strong>Hesaplanan dönem:</strong> 01.01.${year} – 31.12.${year}`;
+      const body = document.getElementById('yearSummaryBody');
+      if (!body) return;
+      body.innerHTML = getStaffList().map(person => {
+        const plannedHours = plannedYearHoursFor(person, year);
+        const leaveHours = yearLeaveHoursFor(person.id, year);
+        const netNormalHours = Math.max(0, plannedHours - leaveHours);
+        const overtimeHours = yearOvertimeHoursFor(person.id, year);
+        const totalHours = netNormalHours + overtimeHours;
+        return `
+          <tr>
+            <td>${escapeHtml(person.name)}<div class="status-mini">${person.employmentType === 'temporary' ? 'Görevlendirme' : 'Sürekli personel'}</div></td>
+            <td>${formatActiveWindow(person, year)}</td>
+            <td class="number">${formatNumber(plannedHours / DAILY_HOURS)}</td>
+            <td class="number">${formatHours(plannedHours)}</td>
+            <td class="number">${formatNumber(usedLeaveDaysForYear(person.id, year))}</td>
+            <td class="number">${formatHours(leaveHours)}</td>
+            <td class="number">${formatNumber(netNormalHours / DAILY_HOURS)}</td>
+            <td class="number">${formatHours(netNormalHours)}</td>
+            <td class="number">${formatHours(overtimeHours)}</td>
+            <td class="number">${formatHours(totalHours)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+
+    function renderStaffManagement() {
+      const body = document.getElementById('staffManagementBody');
+      const staff = getStaffList();
+      body.innerHTML = staff.length ? staff.map(person => `
+        <tr data-staff-row="${escapeHtml(person.id)}">
+          <td><input class="inline-input" type="text" data-staff-name value="${escapeHtml(person.name)}" /></td>
+          <td><select class="inline-select" data-staff-unit>${unitOptions(person.defaultUnit)}</select></td>
+          <td><input class="inline-input number" type="number" min="1" max="999" data-staff-priority value="${Number(person.priority) || 999}" /></td>
+          <td>
+            <select class="inline-select" data-staff-type>
+              <option value="permanent" ${person.employmentType === 'permanent' ? 'selected' : ''}>Sürekli</option>
+              <option value="temporary" ${person.employmentType === 'temporary' ? 'selected' : ''}>Görevlendirme</option>
+            </select>
+          </td>
+          <td><input class="inline-input" type="date" data-staff-active-from value="${escapeHtml(person.activeFrom || DEFAULT_ACTIVE_FROM)}" /></td>
+          <td><input class="inline-input" type="date" data-staff-active-until value="${escapeHtml(person.activeUntil || '')}" /></td>
+          <td>
+            <div class="record-actions">
+              <button class="btn btn-soft" data-update-staff="${escapeHtml(person.id)}">Güncelle</button>
+              <button class="btn btn-danger" data-delete-staff="${escapeHtml(person.id)}">Hatalı kaydı sil</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="7"><div class="empty">Kayıtlı personel bulunmuyor.</div></td></tr>`;
+    }
+
+    function calendarEventVisibleInCurrentMonth(event) {
+      return event.appliedDates?.some(date => date.startsWith(state.currentMonth));
+    }
+
+    function renderCalendarEvents() {
+      const body = document.getElementById('calendarEventsBody');
+      const events = (state.calendarEvents || []).filter(calendarEventVisibleInCurrentMonth);
+      body.innerHTML = events.length ? events.map(event => `
+        <tr>
+          <td><span class="badge ${CALENDAR_TYPES[event.type].className}">${CALENDAR_TYPES[event.type].label}</span></td>
+          <td>${escapeHtml(event.label || '—')}</td>
+          <td>${formatDate(event.start)} – ${formatDate(event.end)}</td>
+          <td class="number">${event.appliedDates.filter(date => date.startsWith(state.currentMonth)).length}</td>
+          <td><button class="btn btn-danger" data-remove-calendar-event="${escapeHtml(event.id)}">Kaldır</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5"><div class="empty">Seçili ay için elle yapılmış takvim düzenlemesi yok.</div></td></tr>`;
+    }
+
+    function renderMonthCaption() {
+      document.getElementById('monthPicker').value = state.currentMonth;
+      document.getElementById('monthCaption').textContent = `${formatMonthCaption(state.currentMonth)} • aylık çalışma ve izin cetveli`;
+    }
+
+    function renderAll() {
+      renderMonthCaption();
+      renderMetrics();
+      renderSchedule();
+      renderOverviewCalendar();
+      renderLeaveOptions();
+      renderLeaveEvents();
+      renderLeaveSummary();
+      renderLeaveDetail();
+      renderHoursSummary();
+      renderOvertimeEvents();
+      renderLeaveBalanceSummary();
+      renderYearSummary();
+      renderStaffManagement();
+      renderCalendarEvents();
+      renderExcelExportSummary();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4800);
+    }
+
+    function activateTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(button => button.classList.toggle('active', button.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === tabId));
+    }
+
+    function addStaffToKnownMonths(staff) {
+      Object.entries(state.months).forEach(([monthKey, month]) => {
+        getMonthDates(monthKey).forEach(iso => {
+          if (!isAssignableWorkDate(iso) || !isStaffActiveOn(iso, staff)) return;
+          const assignments = getAssignmentsFromMonthData(month, iso);
+          if (Object.values(assignments).some(ids => ids.includes(staff.id))) return;
+          assignments[staff.defaultUnit].push(staff.id);
+        });
+      });
+    }
+
+    function syncStaffAssignments(staff) {
+      Object.entries(state.months).forEach(([monthKey, month]) => {
+        getMonthDates(monthKey).forEach(iso => {
+          const assignments = getAssignmentsFromMonthData(month, iso);
+          const assignedSomewhere = Object.values(assignments).some(ids => ids.includes(staff.id));
+          const activeNow = isAssignableWorkDate(iso) && isStaffActiveOn(iso, staff);
+          if (!activeNow && assignedSomewhere) {
+            Object.keys(assignments).forEach(unitKey => {
+              assignments[unitKey] = assignments[unitKey].filter(id => id !== staff.id);
+            });
+          }
+          if (activeNow && !assignedSomewhere) {
+            const onLeave = (month.leaveEvents || []).some(event => event.staffId === staff.id && (event.appliedDates || []).includes(iso));
+            if (!onLeave) assignments[staff.defaultUnit].push(staff.id);
+          }
+        });
+      });
+    }
+
+    function addStaff() {
+      const name = document.getElementById('newStaffName').value.trim();
+      const defaultUnit = document.getElementById('newStaffDefaultUnit').value;
+      const priority = Number(document.getElementById('newStaffPriority').value || 999);
+      const employmentType = document.getElementById('newStaffType').value === 'temporary' ? 'temporary' : 'permanent';
+      const activeFrom = document.getElementById('newStaffStart').value || `${activeYear()}-01-01`;
+      const activeUntil = document.getElementById('newStaffEnd').value || '';
+      if (!name) {
+        showToast('Yeni personel için ad soyad girilmesi gerekir.');
+        return;
+      }
+      if (employmentType === 'temporary' && !activeUntil) {
+        showToast('Görevlendirme personeli için bitiş tarihi girilmelidir.');
+        return;
+      }
+      if (activeUntil && activeUntil < activeFrom) {
+        showToast('Bitiş tarihi başlangıç tarihinden önce olamaz.');
+        return;
+      }
+      const staff = {
+        id: ids('staff'),
+        name,
+        defaultUnit: UNITS[defaultUnit] ? defaultUnit : 'bdzDay',
+        priority: Math.max(1, priority || 999),
+        employmentType,
+        activeFrom,
+        activeUntil: employmentType === 'temporary' ? activeUntil : activeUntil,
+        leaveBalances: {}
+      };
+      state.staff.push(staff);
+      addStaffToKnownMonths(staff);
+
+      document.getElementById('newStaffName').value = '';
+      document.getElementById('newStaffPriority').value = '50';
+      document.getElementById('newStaffType').value = 'permanent';
+      document.getElementById('newStaffEnd').value = '';
+      saveState();
+      showToast(`${staff.name} personel listesine eklendi. Aktif olduğu tarihler vardiyaya dahil edilir.`);
+      renderAll();
+    }
+
+    function updateStaff(staffId, row) {
+      const person = getStaffList().find(item => item.id === staffId);
+      if (!person || !row) return;
+      const name = row.querySelector('[data-staff-name]').value.trim();
+      const defaultUnit = row.querySelector('[data-staff-unit]').value;
+      const priority = Number(row.querySelector('[data-staff-priority]').value || 999);
+      const employmentType = row.querySelector('[data-staff-type]').value === 'temporary' ? 'temporary' : 'permanent';
+      const activeFrom = row.querySelector('[data-staff-active-from]').value || DEFAULT_ACTIVE_FROM;
+      const activeUntil = row.querySelector('[data-staff-active-until]').value || '';
+      if (!name) {
+        showToast('Personel adı boş bırakılamaz.');
+        return;
+      }
+      if (activeUntil && activeUntil < activeFrom) {
+        showToast('Son çalışma günü başlangıç tarihinden önce olamaz.');
+        return;
+      }
+      if (employmentType === 'temporary' && !activeUntil) {
+        showToast('Görevlendirme personeli için son çalışma günü girilmelidir.');
+        return;
+      }
+      person.name = name;
+      person.defaultUnit = UNITS[defaultUnit] ? defaultUnit : person.defaultUnit;
+      person.priority = Math.max(1, priority || 999);
+      person.employmentType = employmentType;
+      person.activeFrom = activeFrom;
+      person.activeUntil = activeUntil;
+      syncStaffAssignments(person);
+      saveState();
+      showToast(`${person.name} için kişi özellikleri ve aktif tarih aralığı güncellendi.`);
+      renderAll();
+    }
+
+    function deleteStaff(staffId) {
+      const person = getStaff(staffId);
+      state.staff = getStaffList().filter(item => item.id !== staffId);
+      Object.values(state.months).forEach(month => {
+        Object.values(month.assignments || {}).forEach(assignments => {
+          Object.keys(assignments).forEach(unitKey => {
+            assignments[unitKey] = assignments[unitKey].filter(id => id !== staffId);
+          });
+        });
+        month.leaveEvents = (month.leaveEvents || []).filter(event => event.staffId !== staffId);
+        month.overtimeEvents = (month.overtimeEvents || []).filter(event => event.staffId !== staffId);
+      });
+      saveState();
+      showToast(`${person.name} yalnızca hatalı kayıt silme işlemiyle sistemden tamamen kaldırıldı.`);
+      renderAll();
+    }
+
+    function snapshotLeaveStates(dates) {
+      const snapshot = {};
+      dates.forEach(iso => {
+        snapshot[iso] = {};
+        getStaffList().forEach(person => {
+          snapshot[iso][person.id] = isStaffOnLeave(iso, person.id);
+        });
+      });
+      return snapshot;
+    }
+
+    function recalculateLeaveEvents() {
+      const occupied = new Set();
+      const month = getCurrentMonthData();
+      month.leaveEvents.forEach(event => {
+        event.appliedDates = rangeDates(event.start, event.end).filter(iso => {
+          if (monthKeyFromIso(iso) !== state.currentMonth) return false;
+          if (!isStaffActiveOn(iso, getStaff(event.staffId))) return false;
+          const key = `${event.staffId}|${event.type}|${iso}`;
+          if (occupied.has(key)) return false;
+          occupied.add(key);
+          return true;
+        });
+      });
+      month.leaveEvents = month.leaveEvents.filter(event => event.appliedDates.length > 0);
+    }
+
+    function applyCalendarRange() {
+      const start = document.getElementById('calendarStart').value;
+      const end = document.getElementById('calendarEnd').value;
+      const type = document.getElementById('calendarType').value;
+      const label = document.getElementById('calendarLabel').value.trim();
+
+      if (!start || !end || !type) {
+        showToast('Takvim düzenlemesi için tarih aralığı ve tür zorunlu.');
+        return;
+      }
+      if (end < start) {
+        showToast('Bitiş tarihi başlangıç tarihinden önce olamaz.');
+        return;
+      }
+      if (!start.startsWith(state.currentMonth) || !end.startsWith(state.currentMonth)) {
+        showToast('Takvim düzenlemesi seçili ayın içinde olmalı.');
+        return;
+      }
+
+      const dates = rangeDates(start, end);
+      const beforeLeaves = snapshotLeaveStates(dates);
+      const wasAssignable = Object.fromEntries(dates.map(iso => [iso, isAssignableWorkDate(iso)]));
+      const event = { id: ids('calendar'), type, label, start, end, appliedDates: dates };
+      state.calendarEvents.push(event);
+
+      dates.forEach(iso => {
+        const nowAssignable = isAssignableWorkDate(iso);
+        if (!nowAssignable) {
+          const assignments = getAssignments(iso);
+          Object.keys(assignments).forEach(unitKey => { assignments[unitKey] = []; });
+        } else if (!wasAssignable[iso]) {
+          getCurrentMonthData().assignments[iso] = createDefaultAssignmentsForDate(iso);
+        }
+      });
+
+      recalculateLeaveEvents();
+
+      dates.forEach(iso => {
+        getStaffList().forEach(person => {
+          const before = beforeLeaves[iso]?.[person.id] || false;
+          const after = isStaffOnLeave(iso, person.id);
+          if (!before && after) {
+            removeFromAssignments(iso, person.id);
+          }
+          if (before && !after && isAssignableWorkDate(iso) && isStaffActiveOn(iso, person) && !assignedUnit(iso, person.id)) {
+            getAssignments(iso)[person.defaultUnit].push(person.id);
+          }
+        });
+        ensureUniqueAssignments(iso);
+      });
+
+      saveState();
+      showToast(`${dates.length} tarih için takvim düzenlemesi uygulandı: ${CALENDAR_TYPES[type].label}.`);
+      renderAll();
+    }
+
+    function removeCalendarEvent(eventId) {
+      const event = (state.calendarEvents || []).find(item => item.id === eventId);
+      if (!event) return;
+      const dates = event.appliedDates.filter(iso => iso.startsWith(state.currentMonth));
+      const beforeLeaves = snapshotLeaveStates(dates);
+      const wasAssignable = Object.fromEntries(dates.map(iso => [iso, isAssignableWorkDate(iso)]));
+
+      state.calendarEvents = state.calendarEvents.filter(item => item.id !== eventId);
+
+      dates.forEach(iso => {
+        const nowAssignable = isAssignableWorkDate(iso);
+        if (!nowAssignable) {
+          const assignments = getAssignments(iso);
+          Object.keys(assignments).forEach(unitKey => { assignments[unitKey] = []; });
+        } else if (!wasAssignable[iso]) {
+          getCurrentMonthData().assignments[iso] = createDefaultAssignmentsForDate(iso);
+        }
+      });
+
+      recalculateLeaveEvents();
+
+      dates.forEach(iso => {
+        getStaffList().forEach(person => {
+          const before = beforeLeaves[iso]?.[person.id] || false;
+          const after = isStaffOnLeave(iso, person.id);
+          if (!before && after) {
+            removeFromAssignments(iso, person.id);
+          }
+          if (before && !after && isAssignableWorkDate(iso) && isStaffActiveOn(iso, person) && !assignedUnit(iso, person.id)) {
+            getAssignments(iso)[person.defaultUnit].push(person.id);
+          }
+        });
+        ensureUniqueAssignments(iso);
+      });
+
+      saveState();
+      showToast('Seçilen takvim düzenlemesi kaldırıldı.');
+      renderAll();
+    }
+
+    function bindEvents() {
+      document.getElementById('monthPicker').addEventListener('change', event => {
+        if (!event.target.value) return;
+        ensureMonth(event.target.value);
+        renderAll();
+      });
+
+      document.getElementById('applyLeaveRangeBtn').addEventListener('click', applyLeaveRange);
+      document.getElementById('rebalanceMonthBtn').addEventListener('click', rebalanceWholeMonth);
+      document.getElementById('resetMonthBtn').addEventListener('click', resetMonth);
+      document.getElementById('addStaffBtn').addEventListener('click', addStaff);
+      document.getElementById('newStaffType').addEventListener('change', event => {
+        const endInput = document.getElementById('newStaffEnd');
+        if (!endInput) return;
+        endInput.disabled = event.target.value !== 'temporary';
+        if (event.target.value !== 'temporary') endInput.value = '';
+      });
+      document.getElementById('newStaffEnd').disabled = document.getElementById('newStaffType').value !== 'temporary';
+      document.getElementById('applyCalendarRangeBtn').addEventListener('click', applyCalendarRange);
+      document.getElementById('applyOvertimeBtn').addEventListener('click', applyOvertime);
+      document.getElementById('exportExcelBtn').addEventListener('click', exportCurrentMonthToExcel);
+
+      document.querySelectorAll('.tab-btn').forEach(button => {
+        button.addEventListener('click', () => activateTab(button.dataset.tab));
+      });
+
+      document.body.addEventListener('click', event => {
+        const removeAssignmentButton = event.target.closest('[data-remove-assignment]');
+        const removeEventButton = event.target.closest('[data-remove-event]');
+        const updateStaffButton = event.target.closest('[data-update-staff]');
+        const deleteStaffButton = event.target.closest('[data-delete-staff]');
+        const removeCalendarButton = event.target.closest('[data-remove-calendar-event]');
+        const removeOvertimeButton = event.target.closest('[data-remove-overtime]');
+        const updateBalanceButton = event.target.closest('[data-update-balance]');
+
+        if (removeAssignmentButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          removeAssignment(removeAssignmentButton.dataset.date, removeAssignmentButton.dataset.removeAssignment);
+        }
+
+        if (removeEventButton) {
+          removeLeaveEvent(removeEventButton.dataset.removeEvent);
+        }
+
+        if (updateStaffButton) {
+          const row = updateStaffButton.closest('[data-staff-row]');
+          updateStaff(updateStaffButton.dataset.updateStaff, row);
+        }
+
+        if (deleteStaffButton) {
+          deleteStaff(deleteStaffButton.dataset.deleteStaff);
+        }
+
+        if (removeCalendarButton) {
+          removeCalendarEvent(removeCalendarButton.dataset.removeCalendarEvent);
+        }
+
+        if (removeOvertimeButton) {
+          removeOvertimeEvent(removeOvertimeButton.dataset.removeOvertime);
+        }
+
+        if (updateBalanceButton) {
+          const row = updateBalanceButton.closest('[data-balance-row]');
+          updateLeaveBalance(updateBalanceButton.dataset.updateBalance, row);
+        }
+      });
+
+      document.body.addEventListener('dragstart', event => {
+        const chip = event.target.closest('.person-chip');
+        if (!chip) return;
+        draggedItem = {
+          staffId: chip.dataset.staff,
+          date: chip.dataset.date,
+          sourceUnit: chip.dataset.unit,
+          sourceIndex: Number(chip.dataset.index)
+        };
+        chip.classList.add('dragging');
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', JSON.stringify(draggedItem));
+      });
+
+      document.body.addEventListener('dragend', event => {
+        const chip = event.target.closest('.person-chip');
+        if (chip) chip.classList.remove('dragging');
+        document.querySelectorAll('.drop-zone.drag-over').forEach(zone => zone.classList.remove('drag-over'));
+        document.querySelectorAll('.person-chip.chip-drop-target').forEach(target => target.classList.remove('chip-drop-target'));
+      });
+
+      document.body.addEventListener('dragover', event => {
+        const chipTarget = event.target.closest('.person-chip');
+        const zone = event.target.closest('.drop-zone');
+        if (!zone) return;
+        event.preventDefault();
+        zone.classList.add('drag-over');
+        event.dataTransfer.dropEffect = 'move';
+        if (chipTarget) chipTarget.classList.add('chip-drop-target');
+      });
+
+      document.body.addEventListener('dragleave', event => {
+        const chipTarget = event.target.closest('.person-chip');
+        const zone = event.target.closest('.drop-zone');
+        if (zone) zone.classList.remove('drag-over');
+        if (chipTarget) chipTarget.classList.remove('chip-drop-target');
+      });
+
+      document.body.addEventListener('drop', event => {
+        const chipTarget = event.target.closest('.person-chip');
+        const zone = event.target.closest('.drop-zone');
+        if (!zone) return;
+        event.preventDefault();
+        zone.classList.remove('drag-over');
+        if (chipTarget) chipTarget.classList.remove('chip-drop-target');
+        let payload = draggedItem;
+        try {
+          const raw = event.dataTransfer.getData('text/plain');
+          if (raw) payload = JSON.parse(raw);
+        } catch (error) {
+          console.warn('Sürükleme verisi okunamadı:', error);
+        }
+        if (!payload) return;
+        const targetIndex = chipTarget ? Number(chipTarget.dataset.index) : null;
+        reorderOrMoveByDrop(payload, zone.dataset.dropDate, zone.dataset.dropUnit, targetIndex);
+      });
+    }
+
+    renderAll();
+    bindEvents();
+  </script>
+</body>
+</html>
